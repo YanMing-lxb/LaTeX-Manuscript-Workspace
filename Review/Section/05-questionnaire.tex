@@ -1,0 +1,49 @@
+% Review questionnaire: one section, one long title with a short form for the
+% running head, an index of the questionnaire items, then item-by-item replies.
+
+% 长标题 + 短标题：短标题用于页眉与 PDF 书签，避免书签过长。
+\section[Review questionnaire]{Reviewer's questionnaire: the questions raised in the evaluation form,
+covering novelty, methodology, validation, presentation and reproducibility}\label{sec:questionnaire}
+
+% 题项索引：把问卷题项指向已经写好的逐条答复，增删题项时不必手改页码。
+Questionnaire items repeat points already answered above; the index links them to those responses:
+novelty (\cref{review-comment:1-1}); methodology (\cref{review-comment:2-1}); validation
+(\cref{review-comment:3-1}); presentation (\cref{review-comment:1-2}).
+
+% 问卷题项沿用 reviewcomment 的“编号 + 标题”写法：编号进入书签与跳转目标。
+\begin{reviewcomment}[Q1.1]{Questionnaire item Q1.1: originality of the contribution}
+    Is the contribution sufficiently original for the journal?
+\end{reviewcomment}
+
+\response{
+    We believe so, and the Introduction now lists the contributions explicitly. The distinction
+    from existing reduced-order treatments is stated in Sec.~\ManuscriptNumber[1]{sec_intro}, and
+    the supporting evidence is given in Sec.~\ManuscriptNumber[4]{sec_results}.
+}
+
+\begin{reviewcomment}[Q1.2]{Questionnaire item Q1.2: assumptions and reproducibility}
+    Are the assumptions justified and the method reproducible?
+\end{reviewcomment}
+
+\response{
+    The assumptions are now collected in one place with the reason for each, and the numerical
+    settings needed to reproduce the results are reported in the same section.
+}
+
+\begin{reviewcomment}[Q2.1]{Questionnaire item Q2.1: adequacy of the validation}
+    Is the validation adequate for the claims made?
+\end{reviewcomment}
+
+\response{
+    The claims have been narrowed to what the measurements support, and the model-to-data comparison
+    is reported with the uncertainty of both sides.
+}
+
+\begin{reviewcomment}[Q3.1]{Questionnaire item Q3.1: organisation of the manuscript}
+    Is the manuscript clearly written and well organised?
+\end{reviewcomment}
+
+\response{
+    The section order now follows the argument (scope, method, validation, sensitivities,
+    limitations), and the symbols used in more than one section are collected in the nomenclature.
+}

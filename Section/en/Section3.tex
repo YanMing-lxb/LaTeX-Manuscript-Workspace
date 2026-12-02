@@ -1,0 +1,48 @@
+%
+% =============================================================================
+%  Section/en/Section3.tex — experimental methods
+%  The label sec_setup is referenced by the response letter skeleton, so keep it.
+% =============================================================================
+
+\section{Experimental Methods}
+\label{sec_experiments}
+
+\subsection{Experimental Setup}
+\label{sec_setup}
+
+% 段落：试验台组成、测量点、工质与工况范围。
+Describe the test rig, the measurement points, the working fluid, and the range of operating
+conditions. \Cref{tab_conditions} is the table the response letter reproduces in several places, so
+keep one maintained copy of it and reference the same label everywhere.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Example experimental-condition table. Reproduced in the response letter from a single
+    source file.}
+    \label{tab_conditions}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Case & Inlet temperature (\unit{\degreeCelsius}) & Mass flow rate (\unit{\kg\per\hour})
+        & Heat transfer rate (\unit{\kilo\watt}) & Pressure drop (\unit{\kilo\pascal}) \\
+        \midrule
+        c1 & 60.0 & 120 & 6.90 & 12.4 \\
+        c2 & 60.0 & 90  & 5.16 & 7.8  \\
+        c3 & 45.0 & 120 & 6.02 & 12.1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Data Reduction and Uncertainty Analysis}
+
+% 段落：从原始信号到目标量的换算，以及不确定度的合成方式。
+Give the reduction chain from raw signals to the reported quantities, then the uncertainty budget.
+State the coverage factor and whether the quoted uncertainty is expanded or standard, and separate
+instrument uncertainty from repeatability.
+
+% 公式示例：合成标准不确定度。
+\begin{equation}
+    u_{c}(y) = \sqrt{\sum_{i} \left( \frac{\partial y}{\partial x_{i}} u(x_{i}) \right)^{2}},
+    \label{eq_uncertainty}
+\end{equation}
+where \(u(x_{i})\) is the standard uncertainty of input \(x_{i}\) and the partial derivatives are
+evaluated at the operating point.

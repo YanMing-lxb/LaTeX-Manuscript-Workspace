@@ -1,0 +1,219 @@
+%
+% =============================================================================
+%  main-cn.tex — 中文正文入口（XeLaTeX，ctex）
+%  与 main-en.tex 同源：章节结构、返修标记、图表约定保持一致。
+% =============================================================================
+%
+% !TEX root = main-cn.tex
+% !TEX program = XeLaTeX
+% \special{dvipdfmx:config z 0} % XeLaTeX取消PDF压缩，加快编译速度
+% \pdfcompresslevel=0           % PdfLaTeX取消PDF压缩，加快编译速度
+% \pdfobjcompresslevel=0        % LuaLaTeX取消PDF压缩，加快编译速度
+\documentclass[preprint,5p,sort&compress,times]{elsarticle}
+% preprint review  % compress压缩引用序号% Use the option review to obtain double line spacing %
+%\documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn % for a journal layout: %
+%\documentclass[final,1p,times]{elsarticle} % \documentclass[final,1p,times,twocolumn]{elsarticle} %
+%\documentclass[final,3p,times]{elsarticle} % \documentclass[final,3p,times,twocolumn]{elsarticle} %
+%\documentclass[final,5p,times]{elsarticle} % \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+% -------------------------------------------------------------------------------------------------
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> |宏包设置| <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+% -------------------------------------------------------------------------------------------------
+% 通过标签进行版本切换
+\usepackage{amsmath}
+% 公式输入需要 equation 以及多行公式 [fleqn] 所有公式左对齐
+\usepackage{amssymb}
+% The amsthm package provides extended theorem environments
+\usepackage{siunitx}
+\usepackage{xcolor}
+% 修稿标注时所需颜色宏
+\usepackage{lineno}
+% 该宏包可显示行号
+\usepackage{microtype}
+% 用于微调字距、字间距和断行，对英文、中文等文本进行优化，使得断行更加美观和平衡
+
+\usepackage{ctex}
+% -----------------------------------------------------
+% >>>>>>>>>>>>>>>>>>> |返修标记设置| <<<<<<<<<<<<<<<<<<<
+% -----------------------------------------------------
+
+\newif\ifrevmark % 定义布尔开关：用于控制返修标记是否显示
+\revmarktrue     % 开启颜色标记 → 生成返修带颜色版本（Marked-up manuscript）
+% \revmarkfalse  % 关闭颜色标记 → 生成无标记干净终稿（Clean manuscript）
+
+% colChg：修改内容（蓝色）
+\definecolor{colChg}{RGB}{0,80,180}
+
+% 根据开关状态选择宏定义
+\ifrevmark
+    % 标记开启：文字渲染为对应颜色，突出修改位置
+    \newcommand{\chg}[1]{\textcolor{colChg}{#1}}
+\else
+    % 标记关闭：直接原样输出文本，去掉所有颜色，不改动排版、不影响行号
+    \newcommand{\chg}[1]{#1}
+\fi
+
+% <<<<<<<<<<<<<<<<<<< |返修标记设置| >>>>>>>>>>>>>>>>>>>
+
+% -----------------------------------------------------
+% >>>>>>>>>>>>>>>>>>> |表格格式设置| <<<<<<<<<<<<<<<<<<<
+% -----------------------------------------------------
+\usepackage[caption=false,farskip=0pt,labelfont={bf}]{subfig}
+% 设置子图所需宏包
+\usepackage{booktabs}
+% 三线表
+\usepackage{array}
+% 设置表格单元宽度
+\usepackage{makecell}
+% 合并单元格设置
+\usepackage{multirow}
+% 表格行合并单元格设置
+\usepackage{threeparttable}
+% 添加表格注释
+
+\usepackage[labelfont={bf}]{caption}
+% 题注字体加粗
+\AtBeginEnvironment{tabular}{\scriptsize}
+% 表格字体小五
+\AtBeginEnvironment{tablenotes}{\scriptsize}
+% 表格脚注字体与主体一致
+\captionsetup[figure]{aboveskip=3pt, belowskip=3pt}
+\captionsetup[table]{aboveskip=3pt, belowskip=3pt}
+% <<<<<<<<<<<<<<<<<<< |表格格式设置| >>>>>>>>>>>>>>>>>>>
+
+% -----------------------------------------------------
+% >>>>>>>>>>>>>>>>>>>> |术语表设置| <<<<<<<<<<<<<<<<<<<<
+% -----------------------------------------------------
+\usepackage{ifthen}
+\usepackage{framed}
+% 导入 framed 宏包，用于给内容添加框架效果
+\usepackage[notocbasic]{nomencl}
+
+\setlength{\nomlabelwidth}{4em}
+\setlength{\nomitemsep}{-1.25\parsep}
+
+\renewcommand{\nomgroup}[1]{%
+    \ifthenelse{\equal{#1}{B}}{\vspace{6pt}\item[\textbf{希腊字母}]}{}%
+    \ifthenelse{\equal{#1}{C}}{\vspace{6pt}\item[\textbf{下标}]}{}%
+    \ifthenelse{\equal{#1}{D}}{\vspace{6pt}\item[\textbf{缩写}]}{}%
+}
+
+\renewcommand{\nompreamble}{\linespread{1}\selectfont}% 设置术语表行距为单倍行距
+\makenomenclature
+% <<<<<<<<<<<<<<<<<<<< |术语表设置| >>>>>>>>>>>>>>>>>>>>
+
+% -----------------------------------------------------
+% >>>>>>>>>>>>>>>>>>> |链接格式设置| <<<<<<<<<<<<<<<<<<<
+% -----------------------------------------------------
+\usepackage{hyperref}
+\pdfstringdefDisableCommands{\def\chg#1{#1}}
+\hypersetup{
+    colorlinks = true, citecolor=blue, linkcolor=black, urlcolor=black, bookmarksopen = true,
+    bookmarksnumbered = true,
+    pdftitle = {论文模板：标题、结构、图表与返修标记},
+    pdfauthor = {作者 A 等}
+}
+% <<<<<<<<<<<<<<<<<<< |链接格式设置| >>>>>>>>>>>>>>>>>>>
+
+% -----------------------------------------------------
+% >>>>>>>>>>>>>>>>>>> |题注格式设置| <<<<<<<<<<<<<<<<<<<
+% -----------------------------------------------------
+\usepackage[capitalise,nameinlink]{cleveref}
+\captionsetup[subfigure]{subrefformat=simple,labelformat=simple,listofformat=subsimple}
+\renewcommand\thesubfigure{(\alph{subfigure})}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+% <<<<<<<<<<<<<<<<<<< |题注格式设置| >>>>>>>>>>>>>>>>>>>
+
+% -----------------------------------------------------
+% >>>>>>>>>>>>>>>>>>> |额外命令设置| <<<<<<<<<<<<<<<<<<<
+% -----------------------------------------------------
+\usepackage{xpatch}
+\makeatletter
+\xpatchcmd\@floatboxreset{\normalsize}{\centering\scriptsize}{}{}
+\makeatother
+
+\graphicspath{{Pictures/},}
+
+\newcommand{\Nomenclature}{\input{Section/cn/Nomenclature}}
+\newcommand{\rn}[1]{\uppercase\expandafter{\romannumeral#1}}
+% <<<<<<<<<<<<<<<<<<< |额外命令设置| >>>>>>>>>>>>>>>>>>>
+
+% -----------------------------------------------------
+%                        目标期刊
+% -----------------------------------------------------
+\journal{期刊名}
+% --------------------------------------------------------------------------------------------------
+%                                             正文内容
+% --------------------------------------------------------------------------------------------------
+\begin{document}
+% \linenumbers             % 增加行号 提交修改稿时用\pagecolor[HTML]{e6fcf5} % 设置纸张背景颜色
+
+% -----------------------------------------------------
+%                        封面内容
+% -----------------------------------------------------
+\begin{frontmatter}
+    \title{论文标题：结构、图表与返修标记的通用骨架}
+
+    \author[affa, affb]{作者 A}
+    \author[affa, affb]{作者 B}
+    \author[affc]{通讯作者\corref{cor1}}
+    \ead{corresponding@example.edu}
+
+    \cortext [cor1]{通讯作者}
+
+    \affiliation[affa]{organization={实验室或重点实验室名称},
+        addressline={街道与门牌号}, city={城市}, postcode={000000}, state={省份}, country={中国}}
+    \affiliation[affb]{organization={学院名称，大学名称},
+        addressline={街道与门牌号}, city={城市}, postcode={000000}, state={省份}, country={中国}}
+    \affiliation[affc]{organization={合作单位或企业名称},
+        addressline={街道与门牌号}, city={城市}, postcode={000000}, state={省份}, country={中国}}
+
+    \begin{abstract}
+        % TODO：替换为真实摘要（200--300 字）；返修期间新增内容用 \chg{} 标蓝。
+        本模板给出一篇期刊论文的工作骨架：中英文双入口、可重排的分节文件、一个开关控制的返修
+        标记，以及正文与回复信共用的图、表约定。\chg{本次返修新增或改写的文字统一用
+        \texttt{\textbackslash chg\{\}} 包裹，带标记稿与干净稿只差导言区的一个开关。}
+        请把本段替换为具体研究的摘要，并同步修改下方的标题、作者、亮点与关键词。
+    \end{abstract}
+
+    % 图片摘要设置\begin{graphicalabstract} \centering \includegraphics*[width=1
+    % \textwidth]{Graphical-Abstract.jpg} \end{graphicalabstract}
+
+    \begin{highlights}
+        \item \chg{每条亮点一句话，长度不超过 85 个字符。}
+        \item \chg{一个开关即可切换全文所有返修标记。}
+        \item \chg{回复信与正文复用同一份表格与图片源文件。}
+    \end{highlights}
+
+    \begin{keyword}
+        Keyword one \sep Keyword two \sep Keyword three \sep Keyword four \sep Keyword five
+    \end{keyword}
+\end{frontmatter}
+
+\input{Section/cn/Section1}
+\input{Section/cn/Section2}
+\input{Section/cn/Section3}
+\input{Section/cn/Section4}
+\input{Section/cn/Section5}
+
+% section 加* 表示不显示序号
+\section*{利益冲突声明}
+作者声明，据其所知，作者没有可能被认为影响本研究的经济利益或个人关系。
+\section*{致谢}
+本研究得到【基金名称】（项目编号 XXXX）的资助。
+
+%% The Appendices part is started with the command \appendix; % appendix sections are then done as
+%normal sections % \appendix
+
+%% 参考文献
+\bibliographystyle{elsarticle-num}
+\begingroup
+\input{Section/BibliographyRevision}
+\bibliography{References}
+\endgroup
+
+\end{document}
+\endinput

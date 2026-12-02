@@ -1,0 +1,31 @@
+% 返修新增文献标蓝：把本次返修补引的 bibkey 写进下面的清单，
+% 参考文献表中对应条目会随 \ifrevmark 开关一起变成修改色。
+% 干净稿（\revmarkfalse）不需要改动本文件。
+\ifrevmark
+\ExplSyntaxOn
+\clist_const:Nn \c_manuscript_revised_bib_keys_clist
+  {
+    Example2024a
+  }
+\cs_set_eq:NN \manuscript_original_bibitem: \bibitem
+\RenewDocumentCommand \bibitem { o m }
+  {
+    \par
+    \normalcolor
+    \hypersetup{urlcolor=black}
+    \clist_map_inline:Nn \c_manuscript_revised_bib_keys_clist
+      {
+        \str_if_eq:nnT {##1} {#2}
+          {
+            \color{colChg}
+            \hypersetup{urlcolor=colChg}
+            \clist_map_break:
+          }
+      }
+    \IfNoValueTF{#1}
+      {\manuscript_original_bibitem:{#2}}
+      {\manuscript_original_bibitem:[#1]{#2}}
+    \ignorespaces
+  }
+\ExplSyntaxOff
+\fi

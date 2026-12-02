@@ -1,0 +1,114 @@
+%
+% =============================================================================
+%  Section/en/Section2.tex — model / method
+%  Keeps the heading skeleton, plus one schematic figure, three equations and
+%  one three-line table so the float conventions are visible from the start.
+% =============================================================================
+
+\section{Mathematical Model and Numerical Method}
+
+% 段落：本节要解决什么，分几层展开，读者读完应当能复现计算流程。
+This section defines the model hierarchy: the geometric decomposition, the governing balances, the
+closure relations, and the solution procedure. Each subsection can be read independently, but the
+symbols are introduced in the order in which they are used later.
+
+\subsection{System Description and Geometric Discretization}
+
+% 段落：描述对象、边界条件与离散策略，说明为什么这样离散。
+Describe the physical system, the domain boundaries, and the boundary conditions. State the
+discretization principle in one sentence, for example that the domain is divided into repeating
+units that exchange mass and heat through shared interfaces.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.82\linewidth]{fig_template_framework.pdf}
+    \caption{Example schematic produced with TikZ. Replace the file in \texttt{Pictures/} and keep
+    the caption informative without repeating the text.}
+    \label{fig_framework}
+\end{figure}
+
+\subsubsection{Unit Decomposition}
+
+% 段落：分解规则、单元之间的连接关系。
+The decomposition rule defines one unit and its neighbours. \Cref{fig_framework} shows the mapping
+between the physical system and the two sub-models; the same numbering is reused for the tables in
+Section~\ref{sec_results}.
+
+\subsubsection{Geometric Parameters and Derived Quantities}
+
+% 段落：几何参数如何由输入得到，列出派生量。
+The geometric inputs are combined into derived quantities such as the flow area, the wetted
+perimeter, and the hydraulic diameter,
+\begin{equation}
+    D_{\mathrm{h}} = \frac{4 A_{\mathrm{c}}}{P_{\mathrm{w}}},
+    \label{eq_hydraulic_diameter}
+\end{equation}
+where \(A_{\mathrm{c}}\) is the cross-sectional area and \(P_{\mathrm{w}}\) the wetted perimeter.
+\Cref{tab_geometry} lists the symbols that appear in the remainder of the paper.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Example three-line table. Keep one symbol per row and define every symbol in the text.}
+    \label{tab_geometry}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        Symbol & Meaning & Unit \\
+        \midrule
+        \(A_{\mathrm{c}}\) & cross-sectional area & \unit{\square\metre} \\
+        \(P_{\mathrm{w}}\) & wetted perimeter & \unit{\metre} \\
+        \(D_{\mathrm{h}}\) & hydraulic diameter & \unit{\metre} \\
+        \(\dot{m}\) & mass flow rate & \unit{\kg\per\second} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Overall Model Framework and Basic Assumptions}
+
+% 段落：模型由哪几块组成，各块之间交换什么信息。
+The framework couples a flow sub-model to a thermal sub-model. The flow sub-model supplies
+branch-level mass flow rates, and the thermal sub-model returns temperatures and properties; the
+coupling is repeated until the residuals fall below the tolerances stated in
+Section~\ref{sec_solution}.
+
+\subsection{Core Mathematical Model}
+
+\subsubsection{Fluid Flow Network Model}
+
+% 段落：节点--支路守恒方程。
+Mass conservation at each node and momentum conservation along each branch give
+\begin{equation}
+    \sum_{j \in \mathcal{N}(i)} \dot{m}_{ij} = 0,
+    \qquad
+    \Delta p_{ij} = f_{ij}\,\frac{L_{ij}}{D_{\mathrm{h},ij}}\,
+    \frac{\rho_{ij} u_{ij}^{2}}{2} + \zeta_{ij}\,\frac{\rho_{ij} u_{ij}^{2}}{2},
+    \label{eq_flow_network}
+\end{equation}
+where \(\mathcal{N}(i)\) is the set of nodes connected to node \(i\), \(f_{ij}\) the friction factor,
+\(\zeta_{ij}\) the local-loss coefficient, and \(u_{ij}\) the mean velocity in branch \(ij\).
+
+\subsubsection{Heat Transfer Network Model}
+
+% 段落：能量平衡与耦合项。
+The thermal network exchanges heat between adjacent units,
+\begin{equation}
+    \dot{m}_{i} c_{p,i} \left( T_{i}^{\mathrm{out}} - T_{i}^{\mathrm{in}} \right)
+    = \sum_{k} U_{ik} A_{ik} \left( \bar{T}_{i} - \bar{T}_{k} \right),
+    \label{eq_energy_balance}
+\end{equation}
+with \(U_{ik}\) the overall heat-transfer coefficient of the interface, \(A_{ik}\) its area, and
+\(\bar{T}\) the bulk temperature of the unit.
+
+\subsection{Friction Factor and Nusselt Number Correlations}
+
+% 段落：关联式来源、适用范围与不确定性。
+State which correlations are adopted, for which range of Reynolds and Prandtl numbers they were
+established, and how their uncertainty propagates into the predicted quantities. Do not quote a
+correlation outside its validated range without saying so.
+
+\subsection{Solution Method and Numerical Implementation}
+\label{sec_solution}
+
+% 段落：求解顺序、收敛判据、实现语言与耗时口径。
+Describe the solution sequence, the under-relaxation used between the two sub-models, the
+convergence criteria, and the implementation. Report the cost in the same way it will be compared
+in Section~\ref{sec_results}.

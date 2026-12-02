@@ -1,0 +1,43 @@
+% =============================================================================
+%  Section/cn/Section3.tex — 试验方法
+%  回复信骨架引用标签 sec_setup，请保留。
+% =============================================================================
+
+\section{试验方法}
+\label{sec_experiments}
+
+\subsection{试验系统}
+\label{sec_setup}
+
+% 段落：试验台组成、测量点、工质与工况范围。
+描述试验台组成、测量点布置、工质与工况范围。表~\ref{tab_conditions} 是回复信中多次转载的同一
+张表，因此只在正文维护一份、各处引用同一标签。
+
+\begin{table}[!htbp]
+    \centering
+    \caption{试验工况表示例。回复信从同一份源文件转载。}
+    \label{tab_conditions}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        工况 & 入口温度（\unit{\degreeCelsius}） & 质量流量（\unit{\kg\per\hour}）
+        & 换热量（\unit{\kilo\watt}） & 压降（\unit{\kilo\pascal}） \\
+        \midrule
+        c1 & 60.0 & 120 & 6.90 & 12.4 \\
+        c2 & 60.0 & 90  & 5.16 & 7.8  \\
+        c3 & 45.0 & 120 & 6.02 & 12.1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{数据处理与不确定度分析}
+
+% 段落：由原始信号到目标量的换算链路，以及不确定度合成。
+给出从原始信号到报告量的换算链路，再给出不确定度预算。说明包含因子、报告的是扩展不确定度还是
+标准不确定度，并把仪器不确定度与重复性分开。
+
+% 公式示例：合成标准不确定度。
+\begin{equation}
+    u_{c}(y) = \sqrt{\sum_{i} \left( \frac{\partial y}{\partial x_{i}} u(x_{i}) \right)^{2}},
+    \label{eq_uncertainty}
+\end{equation}
+其中 \(u(x_{i})\) 为输入量 \(x_{i}\) 的标准不确定度，偏导数在工作点取值。

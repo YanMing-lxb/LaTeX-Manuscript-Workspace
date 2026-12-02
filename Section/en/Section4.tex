@@ -1,0 +1,130 @@
+%
+% =============================================================================
+%  Section/en/Section4.tex — results and discussion
+%  Two example figures (parity and distribution) keep the float/subfigure
+%  conventions visible; replace them with the figures of your own study.
+% =============================================================================
+
+\section{Results and Discussion}
+\label{sec_results}
+
+% 段落：结果的组织顺序与判断标准。
+The results are organised from validation to mechanism to sensitivity: first the agreement with
+measurements, then the spatial distributions that explain the agreement, then the parametric trends
+that follow from them.
+
+\subsection{Experimental Validation of the Numerical Model}
+
+% 段落：与试验值的比较方式、偏差定义、是否落在不确定度内。
+Compare the predicted quantities with the measurements and state the deviation metric before quoting
+it. \Cref{fig_parity} shows the parity convention used throughout: the \(1\!:\!1\) line is drawn
+together with a relative band, so that a reader can see at once whether a point lies inside the
+band.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.58\linewidth]{fig_template_parity.pdf}
+    \caption{Example parity plot. Replace with the validation figure of the study and keep the band
+    definition in the caption.}
+    \label{fig_parity}
+\end{figure}
+
+\subsection{Comparison of Computational Efficiency}
+
+% 段落：耗时口径（单核/多核、是否含前处理）、与高保真方法的对比。
+State the cost metric explicitly (wall-clock time, single core or parallel, including or excluding
+pre-processing) and compare like with like. A speed-up is only meaningful when the two methods are
+solving the same case to comparable accuracy.
+
+\subsection{Evaluation Metrics for Flow Maldistribution}
+
+% 段落：指标定义与它衡量的是什么。
+Define the metric used to quantify non-uniformity, for example the sample standard deviation of the
+normalized channel mass flow rates, and explain what it captures that a mean value cannot.
+
+\subsection{Full-Network Flow, Pressure, and Temperature Distributions under the Baseline Condition}
+
+% 段落：基准工况下的空间分布及其物理原因。
+Present the baseline distributions and interpret them. \Cref{fig_profile} is the example
+two-panel figure: \subref{fig_profile_a} is the channel-wise value and \subref{fig_profile_b} its
+cumulative form; the two variants differ only in the modelling assumption stated in the caption.
+
+\begin{figure}[!htbp]
+    \centering
+    \subfloat[Channel-wise value]{%
+        \includegraphics[width=0.46\linewidth]{fig_template_profile.pdf}%
+        \label{fig_profile_a}}
+    \hfil
+    \subfloat[Cumulative fraction]{%
+        \includegraphics[width=0.46\linewidth]{fig_template_cumulative.pdf}%
+        \label{fig_profile_b}}
+    \caption{Example two-panel figure. (a) gives the channel-wise value and (b) the cumulative
+    fraction of channels; both panels use one legend convention and the same normalization.}
+    \label{fig_profile}
+\end{figure}
+
+\subsection{Effects of Key Parameters on Flow Distribution}
+
+% 段落：参数敏感性总体框架。
+The parametric study varies one factor at a time and keeps the others at the baseline values, so
+that each trend can be attributed to a single mechanism.
+
+\subsubsection{Effect of the number of channels}
+
+% 段落：通道数增加如何改变分配不均与压降。
+As the number of parallel channels increases at fixed mean channel flow rate, the manifold-to-channel
+resistance ratio changes; state the direction of the trend and the mechanism behind it.
+
+\subsubsection{Effect of the mean channel mass flow rate}
+
+% 段落：流量变化对摩擦与局部损失相对权重的影响。
+Changing the mean flow rate moves the operating point along the friction characteristic and shifts
+the relative weight of local losses, which is why the trend is not necessarily monotonic in the
+normalized metric.
+
+\subsubsection{Effect of the hot-side inlet temperature}
+
+% 段落：温度通过物性影响水力与热力结果。
+The inlet temperature acts through the temperature-dependent properties; report both the hydraulic
+and the thermal consequence rather than only one of them.
+
+\subsection{Quantitative Assessment of the Manifold Momentum-Exchange Effect}
+
+% 段落：模型项取舍带来的差异，强调这是模型敏感性而非试验误差。
+Quantify the difference between two model variants and label it as a model sensitivity, not as a
+validated prediction error. State which variant is used elsewhere in the paper.
+
+\subsection{High-NTU Sensitivity and Iterative Convergence}
+
+% 段落：极端工况下的稳定性与收敛性。
+Report the behaviour at high NTU and the convergence history of the representative cases, including
+the tolerance and the number of outer iterations.
+
+\subsubsection{Effect of manifold momentum exchange on the heat transfer rate at high NTU}
+
+% 段落：高 NTU 下该项对换热量的影响是否被放大。
+Explain whether the term matters more or less when the thermal effectiveness saturates, and give the
+relative difference.
+
+\subsubsection{Convergence of representative cases}
+
+% 段落：残差随迭代的变化与判据。
+Show the residual decay and state the stopping criterion; a table of iterations per case is enough
+if the curves are similar. Table~\ref{tab_results} is the example table for the outer-iteration
+counts.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Example outer-iteration counts at the stated tolerance. Report the stopping criterion
+    once, in the text, rather than repeating it in every row.}
+    \label{tab_results}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Case & Tolerance & Outer iterations & Residual at exit \\
+        \midrule
+        c1 & $10^{-6}$ & 7  & $8.4\times10^{-7}$ \\
+        c2 & $10^{-6}$ & 9  & $6.1\times10^{-7}$ \\
+        c3 & $10^{-6}$ & 11 & $9.7\times10^{-7}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}

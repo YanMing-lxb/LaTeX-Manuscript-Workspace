@@ -1,0 +1,20 @@
+% =============================================================================
+%  Review/Tables/tab_example_cases.tex — 第二张只维护一份的转载表（示例）
+%  用法：答复处写 \TabExampleCases[<可选标签>]。
+%  同一张表在多处转载时，每处给不同的标签，避免重复定义跳转目标。
+% =============================================================================
+\NewDocumentCommand{\TabExampleCases}{o}{%
+    \begin{RepTab}{\ManuscriptNumberRaw[3]{tab_results}}%
+        \caption{Example comparison between model and measurement.}%
+        \ifx\relax#1\relax\else\label{#1}\fi
+        \begin{tabular}{@{}lccc@{}}
+            \toprule
+            Quantity & Measured & Predicted & Deviation \\
+            \midrule
+            $\Phi$ (\unit{\kilo\watt})     & 6.90 & 6.42 & $-6.9\,\%$ \\
+            $\Delta p_{\mathrm{c}}$ (kPa)  & 12.4 & 12.9 & $+4.1\,\%$ \\
+            $\Delta p_{\mathrm{h}}$ (kPa)  & 7.80 & 8.35 & $+7.1\,\%$ \\
+            \bottomrule
+        \end{tabular}
+    \end{RepTab}%
+}

@@ -1,0 +1,111 @@
+% 最小可编译示例：在 Review/ 目录下运行
+%   pdflatex -output-directory=Example/Build Example/example.tex
+% 即可得到一份完整的英文答复信骨架。把它复制到空目录时，记得同时复制 ar2rc.cls。
+%
+% 示例覆盖：首页两个固定标题与自动目录、开场、总评、编号意见（标题由 ID 生成）、
+% 问卷条目的短标题写法、跨页摘录、转载图表（编号与页码可来自正文标签，也可手填）、
+% 自动起页（每个正式 \section 前由类文件 \clearpage）、从正文 aux 读数。
+\documentclass{ar2rc}
+
+% 可选：从正文 aux 读取编号与页码（相对本文件所在目录）。默认只印数字、不建跨文件链接；
+% 正文 PDF 位置会变，链接迟早失效，位置信息本身才是要保证的。
+% aux 不存在时请保持注释，下面的编号与页码会退回到方括号里的手填值。
+% \ManuscriptSource{../Auxiliary/main-en}
+
+\lettertitle{Response to the Editor and Reviewers}
+\title{An Example Manuscript Title Used as a Template for the Reply Letter}
+\author{A. Author, B. Author}
+\journal{Journal Name}
+\doi{XXXX-00-00000}
+\corresponding{A. Author}
+\email{a.author@example.org}
+
+\begin{document}
+
+\maketitle
+
+\greeting{Dear Editor and Reviewers,}
+
+\opening{
+Thank you for handling our manuscript. A point-by-point response to the comments follows.
+}
+
+% 首页第二固定标题：不进目录、不写书签、不计章节，首页连续排印。
+\commentsheading{Reviewers' Comments on the Manuscript}
+
+Page references follow the numbering of the revised English manuscript.
+
+% 首页目录：自动生成，只列一级章节；页码与标题都可点击。
+\lettercontents
+
+% 每位审稿人、问卷各是一个正式 \section：标题前自动起页，目录与书签自动更新。
+\section{Reviewer 1}
+
+% 无编号总评：给空 ID，标题由可选参数给出。
+\begin{reviewitem}{}[General Comment]
+The novelty of the study should be stated more clearly in the Introduction.
+\end{reviewitem}
+
+\response{
+We thank the reviewer for this comment. The Introduction now lists three specific contributions.
+}
+
+% 编号意见：只填 ID，标题自动生成为 The Reviewer's Comment 1-2。
+\begin{reviewitem}{1-2}
+The uncertainties of the reported heat transfer rates are not given.
+\end{reviewitem}
+
+\response{
+The uncertainties are now reported in Table~\ref{tab:demo}, and the evaluation procedure is
+explained in the text.
+}
+
+% 跨页摘录：给出正文的章节与页码，摘录段落用同色标记。
+\manuscript[Sec.~3.1, page~12]{
+    The measurement uncertainty was evaluated in accordance with the Guide to the Expression of
+    Uncertainty in Measurement, and the expanded uncertainty was obtained with a coverage factor
+    of \(k=2\).
+}
+
+% 转载表：编号与页码来自正文标签，取不到时用方括号里的手填值。
+\begin{manuscriptfloat}[\ManuscriptLocation[Sec.~3.1, page~12]{sec:demo}{tab:demo}]
+\begin{RepTab}{\ManuscriptNumber[3]{tab:demo}}
+        \caption{Experimental conditions and measured results.}
+        \label{tab:demo}
+        \begin{tabular}{@{}lcc@{}}
+            \toprule
+            Case & \(T_{\mathrm{in}}\) (\unit{\degreeCelsius}) & \(\Phi\) (\unit{\kW}) \\
+            \midrule
+            s1 & 60.0 & 6.90 \\
+            s2 & 45.8 & 5.16 \\
+            \bottomrule
+        \end{tabular}
+\end{RepTab}
+\end{manuscriptfloat}
+
+% 问卷标题过长时用短标题写法：正文排长标题，目录、页眉与书签取短名。
+\section[Review questionnaire]{Responses to additional requests in the review questionnaire}
+
+% 问卷条目：ID 可以不是数字，标题同样可覆盖。
+\begin{reviewitem}{Q1.2}[Reviewer 1's Questionnaire, Q1.2]
+Please clarify how the model treats the manifold junctions.
+\end{reviewitem}
+
+\response{
+Each junction is treated with the momentum-exchange term of Eq.~(7); no additional fitting
+parameter is introduced.
+}
+
+\clearpage
+
+% 续页不带编号：编号可省，标题直接写在第一个（也是唯一的）必填参数里。
+\begin{reviewcomment}{Reviewer 1's Questionnaire, Q1.2 (continued)}
+Please also confirm that the same treatment applies at the external ports.
+\end{reviewcomment}
+
+\response{
+The external ports are outside the momentum term and are modelled with the local-loss
+correlation, as stated in Sec.~2.3.1.
+}
+
+\end{document}

@@ -1,0 +1,91 @@
+%
+% =============================================================================
+%  Cover/Revision/Cover_Letter_Revised.tex — 返修投稿信（LuaLaTeX）
+%  与逐条回复信分工：这里只讲“改了什么、为什么这样改”，逐条答复在 Review/ 下。
+% =============================================================================
+% !TEX program = LuaLaTeX
+\documentclass[12pt]{JLU-Letter}
+\usepackage{newpxtext,newpxmath}
+
+%
+% Font Selection
+\setmonofont[]{inconsolata}
+%
+
+\usepackage[hidelinks]{hyperref}
+
+%%------------------------------------------------------------------------------%%
+%
+
+%%%%%%%%%%% User Information %%%%%%%%%%%
+% Author / Sender
+\setname{Author Name}
+\setaffiliation{Department, Institution, City, Country}
+
+% Contact Information
+\setaddress{Street and number}
+\setcity{City, Province}
+\setzipcode{000000}
+\setemail{author@example.edu}
+\settel{(+86) 000-0000-0000}
+\seturl{https://www.example.edu/}
+
+%%%%%%%%%%%%%%%% Submission Info %%%%%%%%%%%%%%%%
+% Editor and Journal
+\setchiefeditor{Prof. Dr. Editor Name, Editor-in-Chief}
+\setjournal{Journal Name}
+\setpapertitle{A Generic Journal Article Title Built from the LaTeX Paper Template}
+
+%%%%%%%%%%%%%%%%%%%%% Signature %%%%%%%%%%%%%%%%%%%%%
+\signature{
+	% \vspace{-12mm}\includegraphics[width=18em]{./Picture/signature.pdf}\\\vspace{-2mm}
+	\jluname
+}
+%%------------------------------------------------------------------------------%%
+
+%
+%%%%%%%%%%%  DATE  %%%%%%%%%%%%%%%%%%%%%%%%%
+\date{\vspace{10mm} \today}
+%\date{\vspace{10mm} 20 September 2020}  %[[Alternate]]
+%
+
+%%-----------------------------------------------------------------------------------------%%
+%
+\begin{document}
+	%
+	\begin{letter}{\jluchiefeditor\\\jlujournal}
+		\drawrightaddress
+
+		\opening{Dear Editor,}
+
+		\watermark{./Picture/JLU-background.pdf}{0.06}
+
+		Thank you for handling our manuscript entitled \textbf{``\jlupapertitle''} (manuscript number \textbf{XXXX-00-00000}) and for forwarding the reviewers' comments. We are grateful for the constructive criticism, which helped us to sharpen both the claims and the evidence behind them. We have revised the manuscript accordingly and resubmit it for consideration in \textit{\jlujournal}.
+
+		% 第一组：回应最实质的意见——把“已验证”与“仅模型敏感性”分开。
+		The most substantial change concerns the scope of the claims. The revised manuscript now separates quantities that were compared with measurements from quantities that were only examined as differences between model variants. Section~4 states this distinction explicitly, and the Abstract and Conclusions no longer attribute a validated prediction error to the manifold momentum-exchange term.
+
+		% 第二组：方法层面的补充。
+		In addition, the assumptions are now collected in one place with the reason for each, the uncertainty budget is reported with the coverage factor stated, and two figures have been added so that the model-to-data comparison can be read independently of the text.
+
+		The main revisions are summarised below; a point-by-point response, with the corresponding excerpts, is provided in the accompanying response letter.
+
+		\begin{enumerate}[label=\textbf{\arabic*)}, leftmargin=1.4em, itemsep=0.4em, topsep=0.4em]
+			\item The Introduction now states the three contributions explicitly, and the distinction from existing reduced-order treatments is given in the same section.
+			\item The model scope and assumptions are stated before the governing equations rather than after the validation.
+			\item The uncertainty budget and the heat-balance check of the test section are reported together, with the acceptance threshold stated.
+			\item The claim on flow maldistribution is narrowed to what a single experimental configuration supports; the remaining parametric results are labelled as model sensitivity.
+			\item Notation is unified, and symbols used in more than one section are collected in the nomenclature.
+		\end{enumerate}
+
+		All revisions are marked in blue in the manuscript. The manuscript is original, has not been published previously or submitted elsewhere, and all authors have approved the submitted version.
+
+		We hope that the revised manuscript is now suitable for publication in \textit{\jlujournal}, and we would be glad to provide any further information you may require.
+
+		\closing{Sincerely,}
+
+		%\encl{Response to the Editor and Reviewers}
+
+	\end{letter}
+
+\end{document}

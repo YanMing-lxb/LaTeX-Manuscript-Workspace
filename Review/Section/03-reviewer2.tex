@@ -1,0 +1,45 @@
+% Reviewer 2: general comment and point-by-point responses (example content).
+
+% 审稿人 2 的起页由类文件统一处理（每个正式 \section 排印标题前自动 \clearpage），此处不再手写。
+\section{Reviewer 2}\label{sec:reviewer2}
+
+% 无编号总评：只给标题。
+\begin{reviewcomment}{General Comment}
+    The manuscript proposes a reduced-order model and validates it against experiments. The
+    framework is coherent, but several statements need to be tightened before the quantitative
+    claims can be assessed.
+\end{reviewcomment}
+
+\response{
+    We thank the reviewer for the positive assessment and for the specific comments. Each point is
+    addressed in turn below.
+}
+
+\begin{reviewitem}{2-1}
+    The model scope should be stated before the equations, not after the validation.
+\end{reviewitem}
+
+\response{
+    Sec.~\ManuscriptNumber[2]{sec_solution} now opens with the scope and the assumptions, and the
+    validation section refers back to them instead of restating them.
+}
+
+\begin{reviewitem}{2-2}
+    The spatial distributions are shown for the baseline case only; the sensitivity of the metric to
+    the operating point is not quantified.
+\end{reviewitem}
+
+\response{
+    The sensitivity is now quantified in Sec.~\ManuscriptNumber[4]{sec_results}.
+    Fig.~\ref{fig:resp_profile} reproduces the distribution for two model variants, which differ
+    only in the assumption stated in the caption.
+}
+
+% 同一张图在别处也可转载：给不同的本地标签即可，来源仍是 Pictures/ 下的一个文件。
+\begin{manuscriptfloat}[\ManuscriptLocation[Sec.~4.4, page~7]{sec_results}{fig_profile}]
+    \begin{RepFig}{\ManuscriptNumberRaw[3]{fig_profile}}
+        \caption{Channel-wise distribution for two model variants.}
+        \label{fig:resp_profile}
+        \includegraphics[width=0.55\linewidth]{fig_template_profile.pdf}
+    \end{RepFig}
+\end{manuscriptfloat}

@@ -1,0 +1,36 @@
+% 术语表（英文）：由 Section1 末尾的 \Nomenclature 引入，编译时 pytexmk 调用 makeindex 生成。
+% 分组前缀：A = Latin symbols，B = Greek symbols，C = Subscripts，D = Abbreviations。
+% 示例条目，按需替换；\protect\chg{} 供返修标记版本使用。
+\begin{framed}
+
+    % ===== Latin symbols =====
+    \nomenclature[A]{$A_{\mathrm{c}}$}{Flow cross-sectional area, \unit{\square\metre}}
+    \nomenclature[A]{$c_{p}$}{Specific heat capacity at constant pressure, \unit{\joule\per\kilogram\per\kelvin}}
+    \nomenclature[A]{$D_{\mathrm{h}}$}{Hydraulic diameter, \unit{\metre}}
+    \nomenclature[A]{$f$}{\protect\chg{Darcy friction factor}}
+    \nomenclature[A]{$h$}{\protect\chg{Convective heat-transfer coefficient}, \unit{\watt\per\square\metre\per\kelvin}}
+    \nomenclature[A]{$L$}{Length of the flow path, \unit{\metre}}
+    \nomenclature[A]{$\dot{m}$}{Mass flow rate, \unit{\kilogram\per\second}}
+    \nomenclature[A]{$T$}{Temperature, \unit{\kelvin}}
+    \nomenclature[A]{$U$}{Overall heat-transfer coefficient, \unit{\watt\per\square\metre\per\kelvin}}
+    \nomenclature[A]{$u$}{Mean velocity, \unit{\metre\per\second}}
+
+    % ===== Greek symbols =====
+    \nomenclature[B]{$\Delta p$}{Pressure drop, \unit{\pascal}}
+    \nomenclature[B]{$\zeta$}{\protect\chg{Local loss coefficient}}
+    \nomenclature[B]{$\lambda$}{Thermal conductivity, \unit{\watt\per\metre\per\kelvin}}
+    \nomenclature[B]{$\mu$}{Dynamic viscosity, \unit{\pascal\second}}
+    \nomenclature[B]{$\rho$}{Density, \unit{\kilogram\per\cubic\metre}}
+    \nomenclature[B]{$\Phi$}{Heat transfer rate, \unit{\watt}}
+
+    % ===== Subscripts =====
+    \nomenclature[C]{in, out}{Inlet and outlet of a unit}
+    \nomenclature[C]{c, h}{Cold side and hot side}
+
+    % ===== Abbreviations =====
+    \nomenclature[D]{CFD}{Computational fluid dynamics}
+    \nomenclature[D]{NTU}{Number of transfer units}
+
+    % 排印术语表：读取编译中生成的 nomencl 索引（makeindex + nomencl.ist）。
+    \printnomenclature
+\end{framed}

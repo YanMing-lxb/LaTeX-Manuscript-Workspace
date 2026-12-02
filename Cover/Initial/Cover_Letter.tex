@@ -1,0 +1,119 @@
+%
+% =============================================================================
+%  Cover/Initial/Cover_Letter.tex — 首次投稿信（LuaLaTeX）
+%  只放占位信息，投不同期刊时改导言区的 User Information / Submission Info。
+% =============================================================================
+% !TEX program = LuaLaTeX
+\documentclass[12pt]{JLU-Letter}
+\usepackage{newpxtext,newpxmath}
+
+%
+% Font Selection
+\setmonofont[]{inconsolata}
+%
+
+\usepackage[hidelinks]{hyperref}
+
+%%------------------------------------------------------------------------------%%
+%
+
+%%%%%%%%%%% User Information %%%%%%%%%%%
+% Author / Sender
+\setname{Author Name}
+\setaffiliation{Department, Institution, City, Country}
+
+% Contact Information
+\setaddress{Street and number}
+\setcity{City, Province}
+\setzipcode{000000}
+\setemail{author@example.edu}
+\settel{(+86) 000-0000-0000}
+\seturl{https://www.example.edu/}
+
+%%%%%%%%%%%%%%%% Submission Info %%%%%%%%%%%%%%%%
+% Editor and Journal
+\setchiefeditor{Prof. Dr. Editor Name, Editor-in-Chief}
+\setjournal{Journal Name}
+\setpapertitle{A Generic Journal Article Title Built from the LaTeX Paper Template}
+
+%%%%%%%%%%%%%%%%%%%%% Signature %%%%%%%%%%%%%%%%%%%%%
+% 需要手写签名图时，把 signature.pdf 放进 ./Picture/ 并取消下一行注释；
+% 模板不附带签名图，默认排印姓名。
+\signature{
+	% \vspace{-12mm}\includegraphics[width=18em]{./Picture/signature.pdf}\\\vspace{-2mm}
+	\jluname
+}
+%%------------------------------------------------------------------------------%%
+
+%
+%%%%%%%%%%%  DATE  %%%%%%%%%%%%%%%%%%%%%%%%%
+% 想固定日期时注释下一行，改用带 [[Alternate]] 的那行。
+%
+\date{\vspace{10mm} \today}
+%\date{\vspace{10mm} 20 September 2020}  %[[Alternate]]
+%
+%%%%%%%%%%% Set the subject here if there is one  %%%%
+%\subject{Stuff} % optional subject line
+
+
+%%-----------------------------------------------------------------------------------------%%
+%
+\begin{document}
+	%
+	%
+	%%%%%%%%  The "To" address goes here.
+	%
+	\begin{letter}{\jluchiefeditor\\\jlujournal}
+		% 寄件地址画在信头校名右侧，位置由类文件里的 TikZ 绝对坐标控制。
+		\drawrightaddress
+
+		%%%%%%  The ``opening'' is just the method of address you would like to use at the start of the letter.
+		%
+		\opening{Dear Editor,}
+
+		%%%%%%%%%% Body of letter   %%%%%%%%%%%%%%
+		% 不需要信纸水印时删掉这一行
+		\watermark{./Picture/JLU-background.pdf}{0.06}
+
+		%%%%%%%%%%% 	Text   %%%%%%%%%%%%%%
+
+		I hope this message finds you well. We would like to submit the enclosed manuscript entitled \textbf{``\jlupapertitle''}, which we wish to be considered for publication in \textit{\jlujournal}.
+
+		This manuscript is original, has not been published previously or submitted elsewhere, in whole or in part, and has been approved by all authors. The authors declare no competing financial interests or personal relationships that could have influenced the work reported in this paper.
+
+		% 第二段：研究缺口（两到三句，只讲别人没解决的问题）。
+		Accurate and computationally efficient prediction of the target quantity remains challenging. Most reduced-order models do not resolve the mechanism that dominates the deviation, and the coupling between the sub-models is often established by interpolation rather than by a one-to-one correspondence. These limitations hinder simultaneous prediction at a computational cost suitable for engineering design.
+
+		% 第三段：本文做了什么（一句）＋ 三条贡献（每条一句，可核查）。
+		To address these challenges, we develop an experimentally validated model for the steady analysis of the target system. The main contributions are as follows:
+
+		\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.2em, itemindent=0em, labelsep=0.4em, itemsep=0.5em, topsep=0.3em]
+			\item \textbf{Representation.}\par
+			The framework resolves the quantity at more than one scale and therefore preserves information that a single averaged value loses.
+
+			\item \textbf{Coupling.}\par
+			The correspondence between the two sub-models is one-to-one, so local quantities enter the local balances directly, without channel-averaged remapping.
+
+			\item \textbf{Validation and efficiency.}\par
+			Validation against 11 experiments gives a mean absolute relative deviation of 6.5\,\% for the integral quantity, and a baseline calculation takes about 8~s. The parametric study reports model sensitivity separately from validated prediction error.
+		\end{enumerate}
+
+		% 第四段：与期刊范围的契合。
+		The proposed model provides an efficient and physically interpretable tool for the design of the target system. We believe that its methodological advances and engineering relevance align well with the scope of \textit{\jlujournal}.
+
+		We deeply appreciate your consideration of our manuscript, and we look forward to receiving comments from the reviewers. Please do not hesitate to contact the corresponding author if you have any questions regarding this submission.
+
+
+		%%%%%%% ``closing'' sets the sign-off line.
+		\closing{Sincerely,}
+
+		% Comment out/in the lines below as necessary
+		%\encl{If an enclosure is provided, let them know what it is.}
+
+		%\ps{A postscript if that is a thing you do.}
+
+		%\cc{Someone Who Cares (and is copied).}
+
+	\end{letter}
+
+\end{document}

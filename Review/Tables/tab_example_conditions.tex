@@ -1,0 +1,20 @@
+% =============================================================================
+%  Review/Tables/tab_example_conditions.tex — 只维护一份的转载表（示例）
+%  用法：答复处写 \TabExampleConditions[<可选标签>]，正文标签由类文件读取。
+% =============================================================================
+\NewDocumentCommand{\TabExampleConditions}{o}{%
+    \begin{RepTab}{\ManuscriptNumberRaw[2]{tab_conditions}}%
+        \caption{Experimental conditions and measured quantities (example table).}%
+        \ifx\relax#1\relax\else\label{#1}\fi
+        \begin{tabular}{@{}lcccc@{}}
+            \toprule
+            Case & $T_{\mathrm{in}}$ (\unit{\degreeCelsius}) & $\dot{m}$ (\unit{\kg\per\hour})
+            & $\Phi$ (\unit{\kilo\watt}) & $\Delta p$ (\unit{\kilo\pascal}) \\
+            \midrule
+            c1 & 60.0 & 120 & 6.90 & 12.4 \\
+            c2 & 60.0 & 90  & 5.16 & 7.8  \\
+            c3 & 45.0 & 120 & 6.02 & 12.1 \\
+            \bottomrule
+        \end{tabular}
+    \end{RepTab}%
+}

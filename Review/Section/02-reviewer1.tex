@@ -1,0 +1,59 @@
+% Reviewer 1: point-by-point responses to the comments 1-1 to 1-3 (example content).
+
+\section{Reviewer 1}\label{sec:reviewer1}
+
+% 编号意见：只写 ID，标题自动生成为 The Reviewer's Comment 1-1；需要改标题时用可选参数。
+\begin{reviewitem}{1-1}
+    The novelty of the present study should be more clearly emphasized in the Introduction.
+\end{reviewitem}
+
+\response{
+    We thank the reviewer for asking for a clearer statement of the novelty. The final part of
+    Sec.~\ManuscriptNumber[1]{sec_intro} now lists three specific contributions, each of which is
+    developed later: the modelling representation, the coupling between the sub-models, and the
+    validation evidence.
+}
+
+% 摘录修改稿时给出节号与页码；编号来自正文 aux（见导言区 \ManuscriptSource）。
+\manuscript[Sec.~\ManuscriptNumber[1]{sec_intro}, page~2]{
+    The contributions of this work are threefold: a decomposition that preserves flow information
+    at more than one scale, a coupling that transfers branch-level flow rates into the local energy
+    balances, and a validation against measured heat transfer rates and pressure drops.
+}
+
+\begin{reviewitem}{1-2}
+    The experimental uncertainty of the reported quantities should be stated explicitly.
+\end{reviewitem}
+
+\response{
+    The uncertainty budget is now reported in Sec.~\ManuscriptNumber[3]{sec_setup}. The expanded
+    uncertainty uses a coverage factor of \(k=2\), and instrument uncertainty is reported separately
+    from repeatability. Table~\ref{tab:resp_conditions} reproduces the operating conditions together
+    with the measured quantities.
+}
+
+% 转载表：题注、数据只在 Tables/ 里维护一份，这里按需排印并给本地标签。
+\begin{manuscriptfloat}[\ManuscriptLocation[Sec.~3.1, page~3]{sec_setup}{tab_conditions}]
+    \TabExampleConditions[tab:resp_conditions]
+\end{manuscriptfloat}
+
+\begin{reviewitem}{1-3}
+    The computational cost of the model should be compared with a high-fidelity simulation on the
+    same case.
+\end{reviewitem}
+
+\response{
+    The comparison is now given in Sec.~\ManuscriptNumber[4]{sec_results}, with the cost metric
+    defined before the numbers are quoted. Fig.~\ref{fig:resp_parity} shows the validation
+    convention used to argue that the two methods are compared at comparable accuracy.
+}
+
+% 转载图：编号来自正文标签，取不到时用方括号里的手填值。
+\begin{manuscriptfloat}[\ManuscriptLocation[Sec.~4.1, page~5]{sec_results}{fig_parity}]
+    \begin{RepFig}{\ManuscriptNumberRaw[2]{fig_parity}}
+        \caption{Model-to-measurement comparison with the \(1\!:\!1\) line and the relative-error
+        band.}
+        \label{fig:resp_parity}
+        \includegraphics[width=0.6\linewidth]{fig_template_parity.pdf}
+    \end{RepFig}
+\end{manuscriptfloat}

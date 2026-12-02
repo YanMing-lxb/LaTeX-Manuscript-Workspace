@@ -1,0 +1,40 @@
+% Reviewer 3: general comment and point-by-point responses (example content).
+
+% 审稿人 3 的起页由类文件统一处理（每个正式 \section 排印标题前自动 \clearpage）。
+\section{Reviewer 3}\label{sec:reviewer3}
+
+\begin{reviewcomment}{General Comment}
+    The idea is useful for engineering screening, but the claim that the model resolves flow
+    maldistribution needs stronger support than a single test case.
+\end{reviewcomment}
+
+\response{
+    We agree that a single case cannot support a general claim. The revised manuscript separates
+    what is validated from what is a model sensitivity, and the text now says so explicitly.
+}
+
+\begin{reviewitem}{3-1}
+    Distinguish between unvalidated quantities and quantities contradicted by the data.
+\end{reviewitem}
+
+\response{
+    Sec.~\ManuscriptNumber[4]{sec_results} now states which quantities were compared with
+    measurements and which were only examined as differences between model variants.
+    Sec.~\ManuscriptNumber[3]{sec_experiments} describes the measurement chain that supports the
+    comparison.
+}
+
+\begin{reviewitem}{3-2}
+    The energy balance of the test section should be reported as a check of the measurements.
+\end{reviewitem}
+
+\response{
+    The heat-balance error is now reported together with the uncertainty budget, and the acceptance
+    threshold is stated. Table~\ref{tab:resp_cases} summarises the comparison for the representative
+    case.
+}
+
+% 转载表：与 Tables/ 中的维护文件一一对应，标签可换。
+\begin{manuscriptfloat}[\ManuscriptLocation[Sec.~3.1, page~3]{sec_setup}{tab_results}]
+    \TabExampleCases[tab:resp_cases]
+\end{manuscriptfloat}

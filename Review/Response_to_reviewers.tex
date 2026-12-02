@@ -1,0 +1,48 @@
+%
+% =============================================================================
+%  Review/Response_to_reviewers.tex — 审稿回复信入口（PdfLaTeX）
+%  结构：首页两个固定标题 + 自动目录，正文为四个并列 section
+%  （Reviewer 1 / Reviewer 2 / Reviewer 3 / Review questionnaire）。
+%  每个正式 section 由类文件自动起页，目录、页眉与 PDF 书签随之更新。
+% =============================================================================
+%
+% !TEX program = PdfLaTeX
+\documentclass{ar2rc}
+
+% 说明：booktabs / array / graphicx / float / tcolorbox / geometry / fancyhdr / hyperref 等均由
+% ar2rc.cls 统一加载并配置（含子图题注带圆括号、链接颜色），主文档不再重复 \usepackage，保持精简。
+% 如需自定义意见框样式，可在导言区用 \tcbset{...} 覆盖 ar2rc 的 reviewcomment 默认值。
+
+% 正文位置信息：从正文 aux 读取编号与页码（相对本文件所在目录），只印数字、不建跨文件链接——
+% 正文 PDF 的路径随投稿与归档变化，链接会失效，而“第几节、第几页、第几号图表”必须可靠。
+% 先编译一次 main-en（生成 ../Auxiliary/main-en.aux），再编译本文件。
+% 需要临时恢复可点跳转时改用：[<正文 PDF>]{<aux 基名>}。
+\ManuscriptSource{../Auxiliary/main-en}
+
+\lettertitle{Response to the Editor and Reviewers}
+\title{A Generic Journal Article Title Built from the LaTeX Paper Template}
+\author{Author A, Author B, Corresponding Author}
+\journal{Journal Name}
+\doi{XXXX-00-00000}
+\corresponding{Corresponding Author}
+\email{corresponding@example.edu}
+
+% 正文与回复信共用同一份图片：正文在 Pictures/，回复信在 Review/Pictures/。
+\graphicspath{{Pictures/},{../Pictures/}}
+
+% 多次转载的图表只在 Tables/ 里维护一份（题注、数据、表注），各答复处按需排印。
+\input{Tables/tab_example_conditions}
+\input{Tables/tab_example_cases}
+
+\begin{document}
+
+\maketitle
+
+% 正文按开场、三位审稿人的逐条回复与评审问卷分文件组织，统一放在 Section/ 目录
+\input{Section/01-opening}
+\input{Section/02-reviewer1}
+\input{Section/03-reviewer2}
+\input{Section/04-reviewer3}
+\input{Section/05-questionnaire}
+
+\end{document}

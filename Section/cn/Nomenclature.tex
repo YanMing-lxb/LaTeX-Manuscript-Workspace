@@ -1,0 +1,36 @@
+% 术语表（中文）：由 Section1 末尾的 \Nomenclature 引入，编译时 pytexmk 调用 makeindex 生成。
+% 分组前缀：A = 拉丁字母，B = 希腊字母，C = 下标，D = 缩写。
+% 示例条目，按需替换；\protect\chg{} 供返修标记版本使用。
+\begin{framed}
+
+    % ===== 拉丁字母 =====
+    \nomenclature[A]{$A_{\mathrm{c}}$}{流通截面积，\unit{\square\metre}}
+    \nomenclature[A]{$c_{p}$}{定压比热容，\unit{\joule\per\kilogram\per\kelvin}}
+    \nomenclature[A]{$D_{\mathrm{h}}$}{水力直径，\unit{\metre}}
+    \nomenclature[A]{$f$}{\protect\chg{达西摩擦因子}}
+    \nomenclature[A]{$h$}{\protect\chg{对流传热系数}，\unit{\watt\per\square\metre\per\kelvin}}
+    \nomenclature[A]{$L$}{流程长度，\unit{\metre}}
+    \nomenclature[A]{$\dot{m}$}{质量流量，\unit{\kilogram\per\second}}
+    \nomenclature[A]{$T$}{温度，\unit{\kelvin}}
+    \nomenclature[A]{$U$}{总传热系数，\unit{\watt\per\square\metre\per\kelvin}}
+    \nomenclature[A]{$u$}{平均流速，\unit{\metre\per\second}}
+
+    % ===== 希腊字母 =====
+    \nomenclature[B]{$\Delta p$}{压降，\unit{\pascal}}
+    \nomenclature[B]{$\zeta$}{\protect\chg{局部阻力系数}}
+    \nomenclature[B]{$\lambda$}{导热系数，\unit{\watt\per\metre\per\kelvin}}
+    \nomenclature[B]{$\mu$}{动力黏度，\unit{\pascal\second}}
+    \nomenclature[B]{$\rho$}{密度，\unit{\kilogram\per\cubic\metre}}
+    \nomenclature[B]{$\Phi$}{换热量，\unit{\watt}}
+
+    % ===== 下标 =====
+    \nomenclature[C]{in, out}{单元的进口与出口}
+    \nomenclature[C]{c, h}{冷侧与热侧}
+
+    % ===== 缩写 =====
+    \nomenclature[D]{CFD}{计算流体力学}
+    \nomenclature[D]{NTU}{传热单元数}
+
+    % 排印术语表：读取编译中生成的 nomencl 索引（makeindex + nomencl.ist）。
+    \printnomenclature
+\end{framed}

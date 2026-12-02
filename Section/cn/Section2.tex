@@ -1,0 +1,103 @@
+% =============================================================================
+%  Section/cn/Section2.tex — 数学模型与数值方法
+%  保留小节骨架，并放一张示意图、三个公式、一张三线表，供对照图表约定。
+% =============================================================================
+
+\section{数学模型与数值方法}
+
+% 段落：本节要解决什么、分几层展开。
+本节给出模型的层次：几何离散、控制方程、关闭关系与求解流程。各小节可独立阅读，符号按使用顺序
+引入。
+
+\subsection{研究对象与几何离散方法}
+
+% 段落：对象、边界条件与离散策略。
+描述物理系统、计算域边界与边界条件，并用一句话说明离散原则，例如把计算域划分为通过共享界面
+交换质量与热量的重复单元。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.82\linewidth]{fig_template_framework.pdf}
+    \caption{用 TikZ 生成的示意图示例。把 \texttt{Pictures/} 下的文件换成自己的图，题注需有信息量，
+    不重复正文。}
+    \label{fig_framework}
+\end{figure}
+
+\subsubsection{单元分解}
+
+% 段落：分解规则与单元连接关系。
+分解规则定义了一个单元及其邻居。图~\ref{fig_framework} 给出物理系统与两个子模型之间的映射，
+第~\ref{sec_results} 节的表格沿用同一套编号。
+
+\subsubsection{几何参数与导出量}
+
+% 段落：几何参数如何导出，列出派生量。
+几何输入组合成流通面积、润湿周长与水力直径等导出量：
+\begin{equation}
+    D_{\mathrm{h}} = \frac{4 A_{\mathrm{c}}}{P_{\mathrm{w}}},
+    \label{eq_hydraulic_diameter}
+\end{equation}
+其中 \(A_{\mathrm{c}}\) 为流通截面积，\(P_{\mathrm{w}}\) 为润湿周长。表~\ref{tab_geometry} 列出
+后文用到的符号。
+
+\begin{table}[!htbp]
+    \centering
+    \caption{三线表示例。每行一个符号，正文中须逐一说明。}
+    \label{tab_geometry}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        符号 & 含义 & 单位 \\
+        \midrule
+        \(A_{\mathrm{c}}\) & 流通截面积 & \unit{\square\metre} \\
+        \(P_{\mathrm{w}}\) & 润湿周长 & \unit{\metre} \\
+        \(D_{\mathrm{h}}\) & 水力直径 & \unit{\metre} \\
+        \(\dot{m}\) & 质量流量 & \unit{\kg\per\second} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{模型整体框架与基本假设}
+
+% 段落：模型由哪几块组成，各块交换什么信息。
+框架把流动子模型与传热子模型耦合起来：流动子模型给出支路质量流量，传热子模型返回温度与物性，
+两者反复迭代至第~\ref{sec_solution} 节给出的残差判据。
+
+\subsection{核心数学模型}
+
+\subsubsection{流体流动网络模型}
+
+% 段落：节点--支路守恒方程。
+每个节点的质量守恒与每条支路的动量守恒给出
+\begin{equation}
+    \sum_{j \in \mathcal{N}(i)} \dot{m}_{ij} = 0,
+    \qquad
+    \Delta p_{ij} = f_{ij}\,\frac{L_{ij}}{D_{\mathrm{h},ij}}\,
+    \frac{\rho_{ij} u_{ij}^{2}}{2} + \zeta_{ij}\,\frac{\rho_{ij} u_{ij}^{2}}{2},
+    \label{eq_flow_network}
+\end{equation}
+其中 \(\mathcal{N}(i)\) 为与节点 \(i\) 相连的节点集合，\(f_{ij}\) 为摩擦因子，\(\zeta_{ij}\) 为
+局部阻力系数，\(u_{ij}\) 为支路平均流速。
+
+\subsubsection{传热网络模型}
+
+% 段落：能量平衡与耦合项。
+传热网络在相邻单元之间交换热量：
+\begin{equation}
+    \dot{m}_{i} c_{p,i} \left( T_{i}^{\mathrm{out}} - T_{i}^{\mathrm{in}} \right)
+    = \sum_{k} U_{ik} A_{ik} \left( \bar{T}_{i} - \bar{T}_{k} \right),
+    \label{eq_energy_balance}
+\end{equation}
+其中 \(U_{ik}\) 为界面总传热系数，\(A_{ik}\) 为界面面积，\(\bar{T}\) 为单元体相温度。
+
+\subsection{摩擦因子与努塞尔数关联式}
+
+% 段落：关联式来源、适用范围与不确定度。
+说明采用的关联式、其建立的雷诺数与普朗特数范围，以及不确定度如何传递到预测量。超出验证范围
+使用时必须明示。
+
+\subsection{求解方法与数值实现}
+\label{sec_solution}
+
+% 段落：求解顺序、收敛判据、实现方式与耗时口径。
+说明求解顺序、两个子模型之间的欠松弛、收敛判据与实现方式；计算代价按第~\ref{sec_results} 节
+比较时所用的同一口径报告。
