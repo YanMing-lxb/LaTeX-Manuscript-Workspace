@@ -1,0 +1,9 @@
+{
+    "local-comment.storage.commentsConfig": "comments.json",
+    "local-comment.storage.bookmarksConfig": "bookmarks.json",
+    "material-icon-theme.folders.associations": {
+        "Cover": "docs",
+        "Section": "src",
+        "Auxiliary": "temp",
+    }
+}

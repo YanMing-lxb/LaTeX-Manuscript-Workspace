@@ -1,0 +1,60 @@
+{
+    // See `https://go.microsoft.com/fwlink/?LinkId=733558`
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "PyTeXMK · 主稿（英文）",
+            "type": "shell",
+            "command": "uv run pytexmk -l",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "PyTeXMK · 主稿（中文）",
+            "type": "shell",
+            "command": "uv run pytexmk -l manuscript-zh.tex",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "PyTeXMK · Cover 首投信",
+            "type": "shell",
+            "command": "uv run pytexmk -l",
+            "options": {
+                "cwd": "${workspaceFolder}/Cover/Initial"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "PyTeXMK · Cover 返修信",
+            "type": "shell",
+            "command": "uv run pytexmk -l",
+            "options": {
+                "cwd": "${workspaceFolder}/Cover/Revision"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "PyTeXMK · Review 回复稿",
+            "type": "shell",
+            "command": "uv run pytexmk -l",
+            "options": {
+                "cwd": "${workspaceFolder}/Review"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        }
+    ]
+}
