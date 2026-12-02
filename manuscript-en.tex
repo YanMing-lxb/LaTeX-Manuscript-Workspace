@@ -23,9 +23,10 @@
 % ==================== 返修标记开关 ====================
 % \revmarktrue 输出蓝色标记稿（Marked-up manuscript）；
 % \revmarkfalse 原样输出命令内容，得到无标记干净终稿（Clean manuscript）。
+% 模板默认干净稿；正文里的 \chg{} 示例仅演示两版只差一个开关，派生真实论文后初投保持 \revmarkfalse。
 \newif\ifrevmark
-\revmarktrue
-% \revmarkfalse
+\revmarkfalse
+% \revmarktrue  % 返修需要蓝色标记稿时放开本行
 
 % colChg：修改内容着色（蓝色）
 \definecolor{colChg}{RGB}{0,80,180}
@@ -171,12 +172,24 @@
 \input{Section/en/04-results}
 \input{Section/en/05-conclusions}
 
-% 不带序号的声明类小节用 \section*。
-\section*{Declaration of Competing Interest}
-The authors declare that they have no known competing financial interests or personal relationships
-that could have appeared to influence the work reported in this paper.
-\section*{Acknowledgements}
-This work was supported by [funding agency] under Grant No. [grant number].
+% ==================== 作者确认项（封版前逐项核对，未确认前不得作为终稿声明排印） ====================
+% 下列占位待作者确认；期刊当轮要求把哪些声明放进正文、独立附件或投稿系统，按作者指南决定。
+% 确认后可选用下面注释里的现成成句替换对应占位：
+% \section*{Declaration of Competing Interest}
+% The authors declare that they have no known competing financial interests or personal relationships
+% that could have appeared to influence the work reported in this paper.
+% \section*{Acknowledgements}
+% This work was supported by [funding agency] under Grant No. [grant number].
+
+\section*{Declarations and Acknowledgements}
+\fbox{\textbf{TODO: confirm the following declarations before submission.}}
+\begin{itemize}
+    \item Competing interests: [state whether competing interests exist; remove this item after confirmation if none.]
+    \item Funding: [funding agency and grant number; write that the work received no specific grant if applicable.]
+    \item Data availability: [state where the supporting data are available, or the data availability statement required by the journal.]
+    \item Author contributions: [state each author's contribution in the journal's required format.]
+    \item Other declarations required by the target journal: [insert or remove as required.]
+\end{itemize}
 
 % 附录：\appendix 之后按普通小节编写。
 

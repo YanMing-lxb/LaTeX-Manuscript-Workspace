@@ -309,5 +309,8 @@ Cover/*/Build/
 Cover/*/Auxiliary/
 Review/Example/Build/
 
+# 投稿信本地签名图（仅忽略签名；JLU-logo.pdf、JLU-background.pdf 仍随模板分发）
+Cover/common/Pictures/signature.pdf
+
 # 编辑器本地批注状态（共享配置 settings.json / tasks.json 仍纳入版本库）
 .vscode/local-comment/

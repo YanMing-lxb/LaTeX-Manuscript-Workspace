@@ -3,6 +3,8 @@
 从 *Energy*（elsarticle）稿件工作区抽出的可复用模板：中英文双稿 + 审稿回复信 + 首投与返修投稿信 +
 方法论文档 + 构建配置。保留骨架标题、示例公式、示例图表与示例回复，替换内容即可开工。
 
+阶段规则见 [项目协作指南](AGENTS.md)，投稿检查、返修和 GitHub Release 归档见 [初投与返修工作流程](docs/初投与返修工作流程.md)。
+
 ## 目录结构
 
 ```
@@ -36,7 +38,6 @@
 ```powershell
 pytexmk                      # 编译英文稿 → Build/manuscript-en.pdf
 pytexmk manuscript-zh.tex    # 编译中文稿 → Build/manuscript-zh.pdf
-cd Review; pytexmk           # 编译回复信 → Review/Build/Response_to_reviewers.pdf
 cd Cover/Initial; pytexmk Cover_Letter.tex      # 投稿信（LuaLaTeX）
 ```
 
@@ -45,20 +46,19 @@ cd Cover/Initial; pytexmk Cover_Letter.tex      # 投稿信（LuaLaTeX）
 
 ## 模板里已经约定好的做法
 
-**正文**：`\revmarktrue` 打开蓝色修改标记，`\chg{}` 包住所有改动；术语表用 `nomencl`，编译时自动
+**正文**：初投启用 `\revmarkfalse`。返修用 `\chg{}` 标记本轮新增和改写，`\revmarktrue` 输出蓝色标记稿。术语表用 `nomencl`，编译时自动
 跑 makeindex；图题字号由导言区脚本统一设定，新增图不用逐张调 `\fontsize`。
 
-**回复信**：每个正式 section 由类文件自动起页，节号置空但保留计数，首页两个固定标题（标题页与
+**回复信**：返修时先构建正文，再从 `Review/` 运行 `pytexmk`。每个正式 section 由类文件自动起页，节号置空但保留计数，首页两个固定标题（标题页与
 “Reviewers' Comments on the Manuscript”）加自动目录；PDF 书签两级（四个评审块 + 逐条意见）。
 逐条意见用 `reviewitem`、答复用 `response`、修改稿摘录用 `manuscript`，转载图表用
 `manuscriptfloat` + `RepTab`/`RepFig`。
 
 **位置信息**：`\ManuscriptLocation[Sec.~3.1, page~3]{sec_setup}{tab_results}` 从正文 aux 读取节号、
-页码与图表编号，只印数字、不建跨文件跳转——正文 PDF 会随投稿与归档换路径，链接必然失效，而编号
-必须可靠。aux 不存在时退回方括号里的手填值。
+页码与图表编号。默认只印数字。启用 aux 联动后，缺失标签会报警。关闭联动后，方括号中的手填值才生效。
 
 **标记分流**：正文改动 `\chg{}`，回复信摘录 `\manuscript`，两者同色；返修补引的参考文献在
-`Section/BibliographyRevision.tex` 的清单里登记后自动标蓝。定稿时 `\revmarkfalse` 一小时后清空。
+`Section/BibliographyRevision.tex` 的清单里登记后自动标蓝。切换 `\revmarkfalse` 可用同一份源码生成干净稿。
 
 ## 替换清单
 
@@ -70,12 +70,13 @@ cd Cover/Initial; pytexmk Cover_Letter.tex      # 投稿信（LuaLaTeX）
 | `References.bib` + `Section/BibliographyRevision.tex` | 文献库与返修补引清单 |
 | `Review/Section/02–05` | 三位审稿人的实际意见与答复；问卷题项按期刊表单替换 |
 | `Review/Tables/*` | 需要多处转载的表 |
-| `Cover/*/*.tex` | `\setname` 等用户信息与 `\setjournal` 等投稿信息 |
+| `Cover/common/author-info.tex` | 两封信共用的发件人姓名、单位、地址、邮箱、电话与 URL |
+| `Cover/*/*.tex` | `\setjournal`、编辑、论文标题、稿号等各信投稿信息与正文 |
 | `docs/*.md` | 修改经验、审查规范与标记流程，方法可迁移，按团队习惯改写 |
 
 ## 注意
 
-- `Cover/common/Pictures/` 只附信纸素材，不含签名图：需要手写签名时自行放入
-  `../common/Pictures/signature.pdf` 并取消 `\signature` 内那行注释。
+- 两封信的发件人信息统一在 `Cover/common/author-info.tex` 维护。`Cover/common/Pictures/` 只附信纸素材，
+  不含签名图：需要手写签名时自行放入 `signature.pdf`（已被 `.gitignore` 精确忽略）并取消 `\signature` 内那行注释。
 - `Review/Example/` 是类文件的最小示例，与回复信正文相互独立，可随时删除。
 - 示例图中的数值均为占位，不代表任何已发表结果。

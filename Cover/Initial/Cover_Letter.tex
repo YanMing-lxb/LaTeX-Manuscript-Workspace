@@ -21,18 +21,8 @@
 %%------------------------------------------------------------------------------%%
 %
 
-%%%%%%%%%%% User Information %%%%%%%%%%%
-% Author / Sender
-\setname{Author Name}
-\setaffiliation{Department, Institution, City, Country}
-
-% Contact Information
-\setaddress{Street and number}
-\setcity{City, Province}
-\setzipcode{000000}
-\setemail{author@example.edu}
-\settel{(+86) 000-0000-0000}
-\seturl{https://www.example.edu/}
+% 共用发件人信息（姓名、单位、地址、城市、邮编、邮箱、电话、URL）在 common/author-info.tex 维护。
+\input{../common/author-info.tex}
 
 %%%%%%%%%%%%%%%% Submission Info %%%%%%%%%%%%%%%%
 % Editor and Journal
@@ -41,8 +31,8 @@
 \setpapertitle{Manuscript title}
 
 %%%%%%%%%%%%%%%%%%%%% Signature %%%%%%%%%%%%%%%%%%%%%
-% 需要手写签名图时，把 signature.pdf 放进 ../common/Pictures/ 并取消下一行注释；
-% 模板不附带签名图，默认排印姓名。
+% 签名由作者本地提供：需要手写签名图时，把 signature.pdf 放进 ../common/Pictures/ 并取消下一行注释。
+% 该文件被 .gitignore 精确忽略，模板不附带签名图，默认排印姓名。
 \signature{
 	% \vspace{-12mm}\includegraphics[width=18em]{../common/Pictures/signature.pdf}\\\vspace{-2mm}
 	\jluname
