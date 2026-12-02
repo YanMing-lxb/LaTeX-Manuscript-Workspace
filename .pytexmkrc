@@ -5,7 +5,7 @@
 # ============================================================
 
 # 主文件名（不包含扩展名）：英文稿为默认入口，中文稿用 `pytexmk main-cn`
-default_file = "main-en"
+default_file = "manuscript-en"
 
 # 编译器：XeLaTeX / PdfLaTeX / LuaLaTeX
 compiled_program = "XeLaTeX"

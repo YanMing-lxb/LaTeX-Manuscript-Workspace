@@ -7,28 +7,28 @@
 % =============================================================================
 %
 % !TEX program = PdfLaTeX
-\documentclass{ar2rc}
+\documentclass{review-response}
 
 % 说明：booktabs / array / graphicx / float / tcolorbox / geometry / fancyhdr / hyperref 等均由
-% ar2rc.cls 统一加载并配置（含子图题注带圆括号、链接颜色），主文档不再重复 \usepackage，保持精简。
-% 如需自定义意见框样式，可在导言区用 \tcbset{...} 覆盖 ar2rc 的 reviewcomment 默认值。
+% review-response.cls 统一加载并配置（含子图题注带圆括号、链接颜色），主文档不再重复 \usepackage。
+% 如需自定义意见框样式，可在导言区用 \tcbset{...} 覆盖类文件的 reviewcomment 默认值。
 
 % 正文位置信息：从正文 aux 读取编号与页码（相对本文件所在目录），只印数字、不建跨文件链接——
 % 正文 PDF 的路径随投稿与归档变化，链接会失效，而“第几节、第几页、第几号图表”必须可靠。
-% 先编译一次 main-en（生成 ../Auxiliary/main-en.aux），再编译本文件。
+% 先编译一次 manuscript-en（生成 ../Auxiliary/manuscript-en.aux），再编译本文件。
 % 需要临时恢复可点跳转时改用：[<正文 PDF>]{<aux 基名>}。
-\ManuscriptSource{../Auxiliary/main-en}
+\ManuscriptSource{../Auxiliary/manuscript-en}
 
 \lettertitle{Response to the Editor and Reviewers}
-\title{A Generic Journal Article Title Built from the LaTeX Paper Template}
+\title{Manuscript title}
 \author{Author A, Author B, Corresponding Author}
 \journal{Journal Name}
 \doi{XXXX-00-00000}
 \corresponding{Corresponding Author}
 \email{corresponding@example.edu}
 
-% 正文与回复信共用同一份图片：正文在 Pictures/，回复信在 Review/Pictures/。
-\graphicspath{{Pictures/},{../Pictures/}}
+% 正文与回复信共用同一份图片，位于上级目录的 Pictures/。
+\graphicspath{{../Pictures/}}
 
 % 多次转载的图表只在 Tables/ 里维护一份（题注、数据、表注），各答复处按需排印。
 \input{Tables/tab_example_conditions}

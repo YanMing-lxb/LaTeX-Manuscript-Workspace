@@ -1,4 +1,3 @@
 PdfLaTeX
 LuaLaTeX
 XeLaTeX
-PdfLaTex

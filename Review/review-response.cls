@@ -27,7 +27,7 @@
 % You should have received a copy of the GNU General Public License
 % along with this program.  If not, see <http://www.gnu.org/licenses/>.
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{ar2rc}[2026/12/01 Author response to reviewer comment class + 2-level bookmark]
+\ProvidesClass{review-response}[2026/12/01 Author response to reviewer comment class + 2-level bookmark]
 % 纸型选项：本稿默认 Letter；通用示例可传 a4paper。正文 11pt，左右页边距约 22mm。
 \DeclareOption{a4paper}{\def\rc@paper{a4paper}}
 \DeclareOption{letterpaper}{\def\rc@paper{letterpaper}}
@@ -433,12 +433,12 @@
       \externaldocument[ms-]{\@mssource}[\@mspdf]%
     \fi
     \IfFileExists{\@mssource.aux}{%
-      \typeout{ar2rc: manuscript numbers from `\@mssource.aux' (modified \pdffilemoddate{\@mssource.aux})}%
+      \typeout{review-response: manuscript numbers from `\@mssource.aux' (modified \pdffilemoddate{\@mssource.aux})}%
     }{}%
   \fi}
 % 缺标签或未启用联动且未给手填值时，日志点名缺哪个标签，正文印 ??。
 \newcommand{\rc@msmissing}[1]{%
-  \PackageWarning{ar2rc}{Manuscript label `ms-#1' unavailable (source: \@mssource)}??}
+  \PackageWarning{review-response}{Manuscript label `ms-#1' unavailable (source: \@mssource)}??}
 % 有标签就取数：给了 PDF 时带链接，未给时用 starred 版本只印数字。
 \newcommand{\rc@msref}[1]{%
   \@ifundefined{r@ms-#1}{\rc@msmissing{#1}}%

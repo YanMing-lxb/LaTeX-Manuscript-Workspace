@@ -7,23 +7,24 @@
 
 ```
 .
-├── main-en.tex              英文稿入口（XeLaTeX，默认入口）
-├── main-cn.tex              中文稿入口（ctex + XeLaTeX）
+├── manuscript-en.tex        英文稿入口（XeLaTeX，默认入口）
+├── manuscript-zh.tex        中文稿入口（ctex + XeLaTeX）
 ├── References.bib           参考文献库（两条占位条目）
-├── Pictures/                正文图片（三张 TikZ/pgfplots 示例图）
+├── Pictures/                正文图片（四张 TikZ/pgfplots 示例图）
 ├── Section/
-│   ├── en/                  Section1–5 + Nomenclature（英文）
-│   ├── cn/                  同构中文分部
+│   ├── en/                  01–05 分节 + Nomenclature（英文）
+│   ├── zh/                  同构中文分部
 │   └── BibliographyRevision.tex  返修补引标蓝清单
 ├── Review/                  审稿回复信（PdfLaTeX）
 │   ├── Response_to_reviewers.tex
-│   ├── ar2rc.cls            回复信类文件
+│   ├── review-response.cls  回复信类文件
 │   ├── Section/             01-opening … 05-questionnaire
 │   ├── Tables/              多处转载的表，单处维护
 │   └── Example/example.tex  类文件的最小用法示例
 ├── Cover/
-│   ├── Initial/             首次投稿信
-│   └── Revision/            返修投稿信
+│   ├── common/            共享类文件与信纸素材
+│   ├── Initial/           首次投稿信
+│   └── Revision/          返修投稿信
 ├── docs/                    修改经验、审查规范、返修标记流程
 ├── .vscode/                 编辑器任务与 ltex 词典
 ├── .pytexmkrc               pytexmk 配置（含三个子项目）
@@ -33,8 +34,8 @@
 ## 快速开始
 
 ```powershell
-pytexmk                      # 编译英文稿 → Build/main-en.pdf
-pytexmk main-cn.tex          # 编译中文稿 → Build/main-cn.pdf
+pytexmk                      # 编译英文稿 → Build/manuscript-en.pdf
+pytexmk manuscript-zh.tex    # 编译中文稿 → Build/manuscript-zh.pdf
 cd Review; pytexmk           # 编译回复信 → Review/Build/Response_to_reviewers.pdf
 cd Cover/Initial; pytexmk Cover_Letter.tex      # 投稿信（LuaLaTeX）
 ```
@@ -63,18 +64,18 @@ cd Cover/Initial; pytexmk Cover_Letter.tex      # 投稿信（LuaLaTeX）
 
 | 位置 | 替换内容 |
 | --- | --- |
-| `main-en.tex`、`main-cn.tex` | 标题、作者、单位、摘要、亮点、关键词 |
-| `Section/en\|cn/Section1–5` | 逐节正文；小节标题按论文实际调整，中英文保持一一对应 |
+| `manuscript-en.tex`、`manuscript-zh.tex` | 标题、作者、单位、摘要、亮点、关键词 |
+| `Section/en\|zh/01–05-*.tex` | 逐节正文；小节标题按论文实际调整，中英文保持一一对应 |
 | `Pictures/*.pdf` | 换成真实插图；示例图仅示形态，不含真实数据 |
 | `References.bib` + `Section/BibliographyRevision.tex` | 文献库与返修补引清单 |
 | `Review/Section/02–05` | 三位审稿人的实际意见与答复；问卷题项按期刊表单替换 |
 | `Review/Tables/*` | 需要多处转载的表 |
 | `Cover/*/*.tex` | `\setname` 等用户信息与 `\setjournal` 等投稿信息 |
-| `docs/*.md` | 按团队习惯改写；三份文档由真实项目案例写成，方法可迁移、案例细节需替换 |
+| `docs/*.md` | 修改经验、审查规范与标记流程，方法可迁移，按团队习惯改写 |
 
 ## 注意
 
-- `Cover/` 只附信纸素材，不含签名图：需要手写签名时自行放入 `Picture/signature.pdf` 并取消
-  `\signature` 内那行注释。
+- `Cover/common/Pictures/` 只附信纸素材，不含签名图：需要手写签名时自行放入
+  `../common/Pictures/signature.pdf` 并取消 `\signature` 内那行注释。
 - `Review/Example/` 是类文件的最小示例，与回复信正文相互独立，可随时删除。
 - 示例图中的数值均为占位，不代表任何已发表结果。

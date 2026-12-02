@@ -1,181 +1,110 @@
 %
 % =============================================================================
-%  main-en.tex — English manuscript entry (PdfLaTeX or XeLaTeX)
+%  manuscript-en.tex — English manuscript entry (XeLaTeX)
 %  Template skeleton: structure, revision marks, floats, nomenclature,
 %  bibliography. Replace the front matter and Section/en/*.tex contents.
 % =============================================================================
 %
-% !TEX root = main-en.tex
-% !TEX program = PdfLaTeX
-% \special{dvipdfmx:config z 0} % XeLaTeX取消PDF压缩，加快编译速度
-% \pdfcompresslevel=0           % PdfLaTeX取消PDF压缩，加快编译速度
-% \pdfobjcompresslevel=0        % LuaLaTeX取消PDF压缩，加快编译速度
+% !TEX root = manuscript-en.tex
+% !TEX program = XeLaTeX
+% \special{dvipdfmx:config z 0} % XeLaTeX 取消 PDF 压缩，加快编译速度
+
 \documentclass[preprint,5p,sort&compress,times]{elsarticle}
-% preprint review  % compress压缩引用序号% Use the option review to obtain double line spacing %
-%\documentclass[authoryear,preprint,review,12pt]{elsarticle}
+% 版面备选（单栏/双栏、review 行距、final 模式）见 elsarticle 文档，按需放开注释。
 
-%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn % for a journal layout: %
-%\documentclass[final,1p,times]{elsarticle} % \documentclass[final,1p,times,twocolumn]{elsarticle}
-%\documentclass[final,3p,times]{elsarticle} % \documentclass[final,3p,times,twocolumn]{elsarticle}
-%\documentclass[final,5p,times]{elsarticle} % \documentclass[final,5p,times,twocolumn]{elsarticle}
+% ==================== 基础宏包 ====================
+\usepackage{amsmath}    % 数学公式与多行公式环境
+\usepackage{amssymb}     % 数学符号
+\usepackage{siunitx}     % 单位与数值排版
+\usepackage{xcolor}      % 返修标记着色
+% \usepackage{lineno}   % 提交带行号版本时放开
+\usepackage{microtype}   % 字距与断行微调
 
-% --------------------------------------------------------------------------------------------------
-% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> |宏包设置
-% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> |>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-% --------------------------------------------------------------------------------------------------
-\usepackage{amsmath}
-% 公式输入需要 equation 以及多行公式 [fleqn] 所有公式左对齐
-\usepackage{amssymb}
-% The amsthm package provides extended theorem environments
-\usepackage{siunitx}
-\usepackage{xcolor}
-% 修稿标注时所需颜色宏
-% \usepackage{lineno}
-% 该宏包可显示行号
-\usepackage{microtype}
-% 用于微调字距、字间距和断行，对英文、中文等文本进行优化，使得断行更加美观和平衡
+% ==================== 返修标记开关 ====================
+% \revmarktrue 输出蓝色标记稿（Marked-up manuscript）；
+% \revmarkfalse 原样输出命令内容，得到无标记干净终稿（Clean manuscript）。
+\newif\ifrevmark
+\revmarktrue
+% \revmarkfalse
 
-% -----------------------------------------------------
-% >>>>>>>>>>>>>>>>>>> |返修标记设置| <<<<<<<<<<<<<<<<<<<
-% -----------------------------------------------------
-
-\newif\ifrevmark % 定义布尔开关：用于控制返修标记是否显示
-\revmarktrue     % 开启颜色标记 → 生成返修带颜色版本（Marked-up manuscript）
-% \revmarkfalse  % 关闭颜色标记 → 生成无标记干净终稿（Clean manuscript）
-
-% colChg：修改内容（蓝色）
+% colChg：修改内容着色（蓝色）
 \definecolor{colChg}{RGB}{0,80,180}
 
-% 根据开关状态选择宏定义
 \ifrevmark
-    % 标记开启：文字渲染为对应颜色，突出修改位置
     \newcommand{\chg}[1]{\textcolor{colChg}{#1}}
 \else
-    % 标记关闭：直接原样输出文本，去掉所有颜色，不改动排版、不影响行号
     \newcommand{\chg}[1]{#1}
 \fi
 
-% <<<<<<<<<<<<<<<<<<< |返修标记设置| >>>>>>>>>>>>>>>>>>>
-
-% -----------------------------------------------------
-% >>>>>>>>>>>>>>>>>>> |表格格式设置| <<<<<<<<<<<<<<<<<<<
-% -----------------------------------------------------
-\usepackage[caption=false,farskip=0pt,labelfont={bf}]{subfig}
-% 设置子图所需宏包
-\usepackage{booktabs}
-% 三线表
-\usepackage{array}
-% 设置表格单元宽度
-\usepackage{makecell}
-% 合并单元格设置
-\usepackage{multirow}
-% 表格行合并单元格设置
-\usepackage{threeparttable}
-% 添加表格注释
+% ==================== 表格格式 ====================
+\usepackage[caption=false,farskip=0pt,labelfont={bf}]{subfig}  % 子图
+\usepackage{booktabs}      % 三线表
+\usepackage{array}         % 表格列宽
+\usepackage{makecell}      % 单元格内换行
+\usepackage{multirow}      % 纵向合并单元格
+\usepackage{threeparttable}% 表注
 
 \usepackage[labelfont={bf}]{caption}
-% 题注字体加粗
 \AtBeginEnvironment{tabular}{\scriptsize}
-% 表格字体小五
 \AtBeginEnvironment{tablenotes}{\scriptsize}
-% 表格脚注字体与主体一致
 \captionsetup[figure]{aboveskip=3pt, belowskip=3pt}
 \captionsetup[table]{aboveskip=3pt, belowskip=3pt}
-% <<<<<<<<<<<<<<<<<<< |表格格式设置| >>>>>>>>>>>>>>>>>>>
 
-% -----------------------------------------------------
-% >>>>>>>>>>>>>>>>>>>> |术语表设置| <<<<<<<<<<<<<<<<<<<<
-% -----------------------------------------------------
+% ==================== 术语表（nomencl） ====================
 \usepackage{ifthen}
 \usepackage{framed}
-% 导入 framed 宏包，用于给内容添加框架效果
 \usepackage[notocbasic]{nomencl}
 
 \setlength{\nomlabelwidth}{4em}
 \setlength{\nomitemsep}{-1.25\parsep}
 
-
 \renewcommand{\nomgroup}[1]{%
-    % \ifthenelse{\equal{#1}{A}}{\vspace{6pt}\item[\textbf{Latin symbols}]}{}%
     \ifthenelse{\equal{#1}{B}}{\vspace{6pt}\item[\textbf{Greek symbols}]}{}%
     \ifthenelse{\equal{#1}{C}}{\vspace{6pt}\item[\textbf{Subscripts}]}{}%
     \ifthenelse{\equal{#1}{D}}{\vspace{6pt}\item[\textbf{Abbreviations}]}{}%
 }
 
-\renewcommand{\nompreamble}{\linespread{1}\selectfont}% 设置术语表行距为单倍行距
+\renewcommand{\nompreamble}{\linespread{1}\selectfont}
 \makenomenclature
-% <<<<<<<<<<<<<<<<<<<< |术语表设置| >>>>>>>>>>>>>>>>>>>>
 
-% -----------------------------------------------------
-% >>>>>>>>>>>>>>>>>>> |链接格式设置| <<<<<<<<<<<<<<<<<<<
-% -----------------------------------------------------
+% ==================== 超链接（置于引用类宏包之前，cleveref 在其后） ====================
 \usepackage{hyperref}
 \pdfstringdefDisableCommands{\def\chg#1{#1}}
-% 对目录生成链接，注：该宏包可能与其他宏包冲突，故放在所有引用的宏包之后
 \hypersetup{
-    % 将链接文字带颜色
-    colorlinks = true, citecolor=blue, linkcolor=black, urlcolor=black, bookmarksopen = true,
-    % 展开书签
-    bookmarksnumbered = true,
-    % 书签带章节编号
-    pdftitle = {A Generic Journal Article Title Built from the LaTeX Paper Template},
-    % 标题
+    colorlinks = true, citecolor=blue, linkcolor=black, urlcolor=black,
+    bookmarksopen = true, bookmarksnumbered = true,
+    pdftitle = {Manuscript title},
     pdfauthor = {Author A and coauthors}
-    % 作者
 }
-%\setlength{\mathindent}{0pt} % 将公式的缩进调整为0 <<<<<<<<<<<<<<<<<<< |链接格式设置|
-% >>>>>>>>>>>>>>>>>>>
 
-% -----------------------------------------------------
-% >>>>>>>>>>>>>>>>>>> |题注格式设置| <<<<<<<<<<<<<<<<<<<
-% -----------------------------------------------------
+% ==================== 交叉引用与题注 ====================
 \usepackage[capitalise,nameinlink]{cleveref}
-% 引用宏包 ，该宏包要在 hyperref后引用capitalise 将引用的单词首字母大写nameinlink 将引用的名称包含在
-% 超链接中noabbrev 使用完整的引用名称，而不使用缩写
-
-% 关于题注的设置
 \captionsetup[subfigure]{subrefformat=simple,labelformat=simple,listofformat=subsimple}
 \renewcommand\thesubfigure{(\alph{subfigure})}
-% 该代码与上一行 设置引用前缀子图序号带圆括号
 \renewcommand{\figurename}{Fig.}
-% 题注中使默认的图名字改为图显示
 \renewcommand{\tablename}{Table}
-% 题注中使默认的表名字改为表显示<<<<<<<<<<<<<<<<<<< |题注格式设置| >>>>>>>>>>>>>>>>>>>
 
-% -----------------------------------------------------
-% >>>>>>>>>>>>>>>>>>> |额外命令设置| <<<<<<<<<<<<<<<<<<<
-% -----------------------------------------------------
+% ==================== 浮动体默认样式与自定义命令 ====================
 \usepackage{xpatch}
 \makeatletter
 \xpatchcmd\@floatboxreset{\normalsize}{\centering\scriptsize}{}{}
-% 设置表格和图片的默认字体为小五号并居中
 \makeatother
 
-\graphicspath{{Pictures/},}  % 图片所在文件夹, 可放置多个文件夹, 用,分隔。
+\graphicspath{{Pictures/}}
 
-% 定义新命令\Nomenclature用于包含术语表的内容
+% 术语表内容在 Section/en/Nomenclature.tex 维护，编译时由 pytexmk 调用 makeindex 生成。
 \newcommand{\Nomenclature}{\input{Section/en/Nomenclature}}
-\newcommand{\rn}[1]{\uppercase\expandafter{\romannumeral#1}} % 定义大写罗马数字
-% 定义新命令\Nomenclature用于包含术语表的内容<<<<<<<<<<<<<<<<<<< |额外命令设置| >>>>>>>>>>>>>>>>>>>
+\newcommand{\rn}[1]{\uppercase\expandafter{\romannumeral#1}} % 大写罗马数字
 
-% <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< |宏包设置|
-% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+% ==================== 目标期刊 ====================
+\journal{Journal Name}
 
-% -----------------------------------------------------
-%                        目标期刊
-% -----------------------------------------------------
-\journal{Journal Name} % 输入要投稿的期刊
-% --------------------------------------------------------------------------------------------------
-%                                             正文内容
-% --------------------------------------------------------------------------------------------------
 \begin{document}
-% \linenumbers             % 增加行号 提交修改稿时用\pagecolor[HTML]{e6fcf5} % 设置纸张背景颜色
+% \linenumbers  % 提交修改稿时增加行号
 
-% -----------------------------------------------------
-%                        封面内容
-% -----------------------------------------------------
+% ==================== 封面内容：替换标题、作者、单位、摘要、亮点、关键词 ====================
 \begin{frontmatter}
-    \title{A Generic Journal Article Title Built from the LaTeX Paper Template}
+    \title{Manuscript title}
 
     \author[affa,affb]{Author A}
     % \ead{author.a@example.edu}
@@ -185,9 +114,8 @@
     \ead{corresponding@example.edu}
 
     \cortext [cor1]{Corresponding author}
-    % 通讯作者角标\cortext [cor2]{These authors contributed to the work equllly and should be
-    % regarded as co-first authors.}% 共同一作声明，没有可去掉\fntext[fn1]{This is the specimen
-    % author footnote.} % 关于作者的介绍之类，没有可去掉
+    % 共同一作声明：\cortext [cor2]{These authors contributed equally and should be
+    % regarded as co-first authors.}；作者脚注：\fntext[fn1]{...}，没有可去掉。
 
     \affiliation[affa]{
         organization={Laboratory or Key Laboratory Name},
@@ -223,9 +151,8 @@
         title, authors, affiliations, highlights, and keywords below.
     \end{abstract}
 
-
-    % 图片摘要设置\begin{graphicalabstract} \centering \includegraphics*[width=1
-    % \textwidth]{Graphical-Abstract.jpg} \end{graphicalabstract}
+    % 图片摘要（按需启用）：
+    % \begin{graphicalabstract} \centering \includegraphics*[width=\textwidth]{Graphical-Abstract.jpg} \end{graphicalabstract}
 
     \begin{highlights}
         \item \chg{Each highlight is one sentence and at most 85 characters.}
@@ -238,32 +165,26 @@
     \end{keyword}
 \end{frontmatter}
 
-\input{Section/en/Section1}
-\input{Section/en/Section2}
-\input{Section/en/Section3}
-\input{Section/en/Section4}
-\input{Section/en/Section5}
+\input{Section/en/01-introduction}
+\input{Section/en/02-method}
+\input{Section/en/03-experiments}
+\input{Section/en/04-results}
+\input{Section/en/05-conclusions}
 
-% section 加* 表示不显示序号
-
+% 不带序号的声明类小节用 \section*。
 \section*{Declaration of Competing Interest}
 The authors declare that they have no known competing financial interests or personal relationships
 that could have appeared to influence the work reported in this paper.
 \section*{Acknowledgements}
 This work was supported by [funding agency] under Grant No. [grant number].
 
+% 附录：\appendix 之后按普通小节编写。
 
-%% The Appendices part is started with the command \appendix; % appendix sections are then done as
-%normal sections % \appendix
-
-%% 参考文献
+% ==================== 参考文献 ====================
 \bibliographystyle{elsarticle-num}
-% 加载参考文献样式文件
 \begingroup
 \input{Section/BibliographyRevision}
 \bibliography{References}
 \endgroup
-% 参考文献bib库
 
 \end{document}
-\endinput

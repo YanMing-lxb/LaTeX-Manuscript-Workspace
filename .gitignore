@@ -111,6 +111,9 @@ acs-*.bib
 *.glsdefs
 *.lzo
 *.lzs
+*.slg
+*.slo
+*.sls
 
 # uncomment this for glossaries-extra (will ignore makeindex's style files!)
 # *.ist
@@ -287,7 +290,24 @@ TSWLatexianTemp*
 # Python
 __pycache__/
 *.py[cod]
-*.json
 
-# Other
-/Review/Auxiliary/
+# 其他宏包中间文件
+*.newpax
+*.ptc
+*.gnuplot
+*.table
+*.glog
+svg-inkscape/
+
+# 构建产物目录（保留本地文件，不纳入版本库）
+/Build/
+/Auxiliary/
+/Submission/
+Review/Build/
+Review/Auxiliary/
+Cover/*/Build/
+Cover/*/Auxiliary/
+Review/Example/Build/
+
+# 编辑器本地批注状态（共享配置 settings.json / tasks.json 仍纳入版本库）
+.vscode/local-comment/

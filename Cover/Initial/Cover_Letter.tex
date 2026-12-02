@@ -4,6 +4,10 @@
 %  只放占位信息，投不同期刊时改导言区的 User Information / Submission Info。
 % =============================================================================
 % !TEX program = LuaLaTeX
+% 类文件与信纸素材位于上级 common/ 目录
+\makeatletter
+\def\input@path{{../common/}}
+\makeatother
 \documentclass[12pt]{JLU-Letter}
 \usepackage{newpxtext,newpxmath}
 
@@ -34,13 +38,13 @@
 % Editor and Journal
 \setchiefeditor{Prof. Dr. Editor Name, Editor-in-Chief}
 \setjournal{Journal Name}
-\setpapertitle{A Generic Journal Article Title Built from the LaTeX Paper Template}
+\setpapertitle{Manuscript title}
 
 %%%%%%%%%%%%%%%%%%%%% Signature %%%%%%%%%%%%%%%%%%%%%
-% 需要手写签名图时，把 signature.pdf 放进 ./Picture/ 并取消下一行注释；
+% 需要手写签名图时，把 signature.pdf 放进 ../common/Pictures/ 并取消下一行注释；
 % 模板不附带签名图，默认排印姓名。
 \signature{
-	% \vspace{-12mm}\includegraphics[width=18em]{./Picture/signature.pdf}\\\vspace{-2mm}
+	% \vspace{-12mm}\includegraphics[width=18em]{../common/Pictures/signature.pdf}\\\vspace{-2mm}
 	\jluname
 }
 %%------------------------------------------------------------------------------%%
@@ -73,7 +77,7 @@
 
 		%%%%%%%%%% Body of letter   %%%%%%%%%%%%%%
 		% 不需要信纸水印时删掉这一行
-		\watermark{./Picture/JLU-background.pdf}{0.06}
+		\watermark{../common/Pictures/JLU-background.pdf}{0.06}
 
 		%%%%%%%%%%% 	Text   %%%%%%%%%%%%%%
 

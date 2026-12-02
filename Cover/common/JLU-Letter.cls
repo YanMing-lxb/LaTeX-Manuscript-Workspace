@@ -36,7 +36,7 @@
 \definecolor{JLUtheme}{RGB}{20, 67, 153}
 \RequirePackage{tikz, eso-pic, fancyhdr, lastpage, fontspec, enumitem}
 
-\graphicspath{{Picture/}}
+\graphicspath{{../common/Pictures/}}
 
 \newcommand{\subjectname}{Subject}
 \newcommand{\@subject}{}
@@ -44,7 +44,7 @@
 
 \newboolean{logofound}
 \DeclareGraphicsExtensions{.pdf}
-\IfFileExists{Picture/JLU-logo.pdf}
+\IfFileExists{../common/Pictures/JLU-logo.pdf}
     {\setboolean{logofound}{true}}
     {\setboolean{logofound}{false}}
 
@@ -70,7 +70,7 @@
     \parbox{4.00in}
     {\raggedright
         \ifthenelse{\boolean{logofound}}
-           {\includegraphics[width=0.54\textwidth]{Picture/JLU-logo.pdf}}
+           {\includegraphics[width=0.54\textwidth]{../common/Pictures/JLU-logo.pdf}}
            {\parbox[c][2.0in][c]{4.0in}{\hfill}
             \ClassWarning{JLU-Letter}{JLU-logo.pdf COULD NOT BE FOUND!}}
     } &

@@ -1,16 +1,16 @@
 % 最小可编译示例：在 Review/ 目录下运行
 %   pdflatex -output-directory=Example/Build Example/example.tex
-% 即可得到一份完整的英文答复信骨架。把它复制到空目录时，记得同时复制 ar2rc.cls。
+% 即可得到一份完整的英文答复信骨架。把它复制到空目录时，记得同时复制 review-response.cls。
 %
 % 示例覆盖：首页两个固定标题与自动目录、开场、总评、编号意见（标题由 ID 生成）、
 % 问卷条目的短标题写法、跨页摘录、转载图表（编号与页码可来自正文标签，也可手填）、
 % 自动起页（每个正式 \section 前由类文件 \clearpage）、从正文 aux 读数。
-\documentclass{ar2rc}
+\documentclass{review-response}
 
 % 可选：从正文 aux 读取编号与页码（相对本文件所在目录）。默认只印数字、不建跨文件链接；
 % 正文 PDF 位置会变，链接迟早失效，位置信息本身才是要保证的。
 % aux 不存在时请保持注释，下面的编号与页码会退回到方括号里的手填值。
-% \ManuscriptSource{../Auxiliary/main-en}
+% \ManuscriptSource{../Auxiliary/manuscript-en}
 
 \lettertitle{Response to the Editor and Reviewers}
 \title{An Example Manuscript Title Used as a Template for the Reply Letter}

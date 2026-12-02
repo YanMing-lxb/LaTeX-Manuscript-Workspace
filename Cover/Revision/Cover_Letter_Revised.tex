@@ -4,6 +4,10 @@
 %  与逐条回复信分工：这里只讲“改了什么、为什么这样改”，逐条答复在 Review/ 下。
 % =============================================================================
 % !TEX program = LuaLaTeX
+% 类文件与信纸素材位于上级 common/ 目录
+\makeatletter
+\def\input@path{{../common/}}
+\makeatother
 \documentclass[12pt]{JLU-Letter}
 \usepackage{newpxtext,newpxmath}
 
@@ -34,11 +38,11 @@
 % Editor and Journal
 \setchiefeditor{Prof. Dr. Editor Name, Editor-in-Chief}
 \setjournal{Journal Name}
-\setpapertitle{A Generic Journal Article Title Built from the LaTeX Paper Template}
+\setpapertitle{Manuscript title}
 
 %%%%%%%%%%%%%%%%%%%%% Signature %%%%%%%%%%%%%%%%%%%%%
 \signature{
-	% \vspace{-12mm}\includegraphics[width=18em]{./Picture/signature.pdf}\\\vspace{-2mm}
+	% \vspace{-12mm}\includegraphics[width=18em]{../common/Pictures/signature.pdf}\\\vspace{-2mm}
 	\jluname
 }
 %%------------------------------------------------------------------------------%%
@@ -58,7 +62,7 @@
 
 		\opening{Dear Editor,}
 
-		\watermark{./Picture/JLU-background.pdf}{0.06}
+		\watermark{../common/Pictures/JLU-background.pdf}{0.06}
 
 		Thank you for handling our manuscript entitled \textbf{``\jlupapertitle''} (manuscript number \textbf{XXXX-00-00000}) and for forwarding the reviewers' comments. We are grateful for the constructive criticism, which helped us to sharpen both the claims and the evidence behind them. We have revised the manuscript accordingly and resubmit it for consideration in \textit{\jlujournal}.
 

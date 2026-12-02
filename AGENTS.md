@@ -7,7 +7,7 @@
 
 | 工作内容 | 入口 |
 | --- | --- |
-| 中英文正文 | `main-cn.tex`、`main-en.tex`，对应 `Section/cn/`、`Section/en/`，共用 `Pictures/` 和 `References.bib` |
+| 中英文正文 | `manuscript-en.tex`、`manuscript-zh.tex`，对应 `Section/en/`、`Section/zh/`，共用 `Pictures/` 和 `References.bib` |
 | 审稿回复 | `Review/Response_to_reviewers.tex`，正文按开场、三位审稿人逐条回复与评审问卷拆分在 `Review/Section/`，仅英文版 |
 | 投稿信 | `Cover/Initial/Cover_Letter.tex`、`Cover/Revision/Cover_Letter_Revised.tex`（`JLU-Letter` 类，LuaLaTeX） |
 | 方法与规范 | `docs/论文修改经验沉淀.md`、`docs/审稿回复信与返修稿审查规范.md`、`docs/返修标记工作经验与流程.md` |
@@ -26,8 +26,8 @@
 
 | 工作目录 | 命令 | 日志 | 输出 |
 | --- | --- | --- | --- |
-| 仓库根目录 | `pytexmk main-en.tex`（或直接 `pytexmk`） | `Auxiliary/main-en.log` | `Build/main-en.pdf` |
-| 仓库根目录 | `pytexmk main-cn.tex` | `Auxiliary/main-cn.log` | `Build/main-cn.pdf` |
+| 仓库根目录 | `pytexmk manuscript-en.tex`（或直接 `pytexmk`） | `Auxiliary/manuscript-en.log` | `Build/manuscript-en.pdf` |
+| 仓库根目录 | `pytexmk manuscript-zh.tex` | `Auxiliary/manuscript-zh.log` | `Build/manuscript-zh.pdf` |
 | `Review/` | `pytexmk Response_to_reviewers.tex`（或直接 `pytexmk`） | `Review/Auxiliary/Response_to_reviewers.log` | `Review/Build/Response_to_reviewers.pdf` |
 | `Cover/Initial/`、`Cover/Revision/` | `pytexmk Cover_Letter.tex`、`pytexmk Cover_Letter_Revised.tex` | 同级 `Auxiliary/` | 同级 `Build/` |
 | `Review/` | `mkdir Example\Build` 后 `pdflatex -output-directory=Example\Build Example\example.tex`（跑两遍） | `Review/Example/Build/` | `Review/Example/Build/example.pdf` |
@@ -39,15 +39,15 @@
 - 每次操作完成后，对本轮新增或修改的文本文件运行 `demarkify --check <文件>`。确认命中为意外字符后
   用 `demarkify --write --preserve-newlines --unicode-form none <文件>` 清理，再复查扫描结果和差异。
   保留有语义的 Unicode 字符。
-- 开工和交付前检查 `git status --short`，留意构建会更新 Git 已跟踪的 PDF 与缓存。核对差异范围，
-  报告实际完成的验证和待确认项。
+- 开工和交付前检查 `git status --short`；构建产物在 `Build/`、`Auxiliary/` 等忽略目录内，不纳入版本库。
+  核对差异范围，报告实际完成的验证和待确认项。
 
 ## 从模板派生新项目
 
-1. 复制整个目录，改目录名（不要留在 `latex-paper-template` 里改）。
-2. 替换标题、作者、单位、摘要、亮点、关键词（`main-en.tex`、`main-cn.tex` 导言区与 `\begin{frontmatter}`），
+1. 复制整个目录，改目录名（不要留在 `LaTeX-Manuscript-Workspace` 模板目录里改）。
+2. 替换标题、作者、单位、摘要、亮点、关键词（`manuscript-en.tex`、`manuscript-zh.tex` 导言区与 `\begin{frontmatter}`），
    以及 `Cover/*/*.tex` 导言区的 User / Submission Info。
-3. 逐节把 `Section/en|cn/Section1–5` 的占位文字换成正文；小节骨架标题可按需增删，但保持中英文同步。
+3. 逐节把 `Section/en|zh/01–05-*.tex` 的占位文字换成正文；小节骨架标题可按需增删，但保持中英文同步。
 4. 替换 `Pictures/` 下的示例图，删除不再使用的旧图；`References.bib` 换成真实文献，
    返修补引的条目登记到 `Section/BibliographyRevision.tex` 的清单。
 5. 首次返修时把 `Review/Response_to_reviewers.tex` 导言区的 `\ManuscriptSource` 取消注释，并先编译
