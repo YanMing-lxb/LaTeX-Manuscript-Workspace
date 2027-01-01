@@ -13,6 +13,8 @@
 % with hidden numbers and an automatic page break; front page carries two fixed
 % headings, split journal/manuscript lines and a generated table of contents;
 % comment bookmarks dropped to level 2 (section -> comment).
+% Revised 2027-01-01: moved into Review/common/ to serve multi-round directories
+% (Review/Revision_1/, Review/Revision_2/, ...) symmetrically with Cover/common/.
 %
 % This program is free software: you can redistribute it and/or modify
 % it under the terms of the GNU General Public License as published by
@@ -360,6 +362,7 @@
 \RequirePackage[capitalise,nameinlink]{cleveref}
 % xr-hyper 供可选的正文标签联动使用；未配置外部来源时不导入任何外部标签。
 \RequirePackage{xr-hyper}
+\RequirePackage{refcount}
 
 % Cross-references to numbered reviewer comments.
 \newcounter{reviewcomment}
@@ -464,11 +467,19 @@
   \ifx\@mssource\@empty
     \IfValueTF{#1}{#1}{\rc@msmissing{#2}}%
   \else Sec.~\rc@msref{#2}, page~\rc@mspageref{#3}\fi}
-% 跨页定位：章节标签 + 起止位置标签，输出 Sec. x, pages y--z。
+% 跨页定位：章节标签 + 起止位置标签；同页自动退化为 Sec. x, page y，跨页输出 Sec. x, pages y--z。
 \NewDocumentCommand{\ManuscriptLocationRange}{o m m m}{%
   \ifx\@mssource\@empty
     \IfValueTF{#1}{#1}{\rc@msmissing{#2}}%
-  \else Sec.~\rc@msref{#2}, pages~\rc@mspageref{#3}--\rc@mspageref{#4}\fi}
+  \else
+    \edef\rc@mspage@a{\getpagerefnumber{ms-#3}}%
+    \edef\rc@mspage@b{\getpagerefnumber{ms-#4}}%
+    \ifx\rc@mspage@a\rc@mspage@b
+      Sec.~\rc@msref{#2}, page~\rc@mspageref{#3}%
+    \else
+      Sec.~\rc@msref{#2}, pages~\rc@mspageref{#3}--\rc@mspageref{#4}%
+    \fi
+  \fi}
 
 % Language-specific formatting for the reviewer response.
 \newcommand{\EnglishReplyStyle}{%

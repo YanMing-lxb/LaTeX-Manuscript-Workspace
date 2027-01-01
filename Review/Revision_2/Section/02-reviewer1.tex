@@ -1,0 +1,47 @@
+% Reviewer 1: second-round follow-up comments (example content).
+
+\section{Reviewer 1}\label{sec:r2_reviewer1}
+
+\begin{reviewcomment}{General Comment}
+    The authors have adequately addressed all of my major comments from the first round. I have
+    only one minor comment regarding symbol consistency before recommending acceptance.
+\end{reviewcomment}
+
+\response{
+    We sincerely thank the reviewer for the positive evaluation and for carefully checking the
+    revised text. The remaining minor point is addressed below.
+}
+
+\begin{reviewitem}{1-1}
+    Please check that the boundary notation in Section~2 matches the symbols listed in the
+    nomenclature table.
+\end{reviewitem}
+
+\response{
+    We audited all boundary symbols in Sec.~\ManuscriptNumber[2]{sec_solution} against the
+    nomenclature table and unified the subscript wording so that every symbol is defined once and
+    used consistently throughout the manuscript. Table~\ref{tab:r2_symbol_audit} summarises the
+    checked symbols.
+}
+
+\manuscript[Sec.~\ManuscriptNumber[2]{sec_solution}, page~2]{
+    All boundary quantities follow the notation collected in the nomenclature: inlet temperature
+    \(T_{\mathrm{in}}\), mass flow rate \(\dot{m}\), heat transfer rate \(\Phi\), and pressure drop
+    \(\Delta p\).
+}
+
+% 回复信专有补充小表：使用独立编号（如 R1-1），不占用正文表号。
+\begin{RepTab}{R1-1}
+    \caption{Summary of boundary symbols verified between Section~\ManuscriptNumber[2]{sec_solution}
+    and the nomenclature.}
+    \label{tab:r2_symbol_audit}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        Symbol & Meaning & Status in second revision \\
+        \midrule
+        \(T_{\mathrm{in}}\) & Inlet fluid temperature (\unit{\degreeCelsius}) & Unified in text and nomenclature \\
+        \(\dot{m}\)         & Mass flow rate (\unit{\kg\per\hour})            & Unified in text and nomenclature \\
+        \(\Delta p\)        & Total pressure drop (\unit{\kilo\pascal})       & Unified in text and nomenclature \\
+        \bottomrule
+    \end{tabular}
+\end{RepTab}

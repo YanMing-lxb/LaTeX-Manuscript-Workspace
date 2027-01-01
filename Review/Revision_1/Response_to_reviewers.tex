@@ -1,12 +1,16 @@
 %
 % =============================================================================
-%  Review/Response_to_reviewers.tex — 审稿回复信入口（PdfLaTeX）
+%  Review/Revision_1/Response_to_reviewers.tex — 一轮审稿回复信入口（PdfLaTeX）
 %  结构：首页两个固定标题 + 自动目录，正文为四个并列 section
 %  （Reviewer 1 / Reviewer 2 / Reviewer 3 / Review questionnaire）。
 %  每个正式 section 由类文件自动起页，目录、页眉与 PDF 书签随之更新。
 % =============================================================================
 %
 % !TEX program = PdfLaTeX
+% 类文件与共用稿件信息位于上级 common/ 目录
+\makeatletter
+\def\input@path{{../common/}}
+\makeatother
 \documentclass{review-response}
 
 % 说明：booktabs / array / graphicx / float / tcolorbox / geometry / fancyhdr / hyperref 等均由
@@ -15,20 +19,19 @@
 
 % 正文位置信息：从正文 aux 读取编号与页码（相对本文件所在目录），只印数字、不建跨文件链接——
 % 正文 PDF 的路径随投稿与归档变化，链接会失效，而“第几节、第几页、第几号图表”必须可靠。
-% 先编译一次 manuscript-en（生成 ../Auxiliary/manuscript-en.aux），再编译本文件。
+% 先编译一次 manuscript-en（生成 ../../Auxiliary/manuscript-en.aux），再编译本文件。
 % 需要临时恢复可点跳转时改用：[<正文 PDF>]{<aux 基名>}。
-\ManuscriptSource{../Auxiliary/manuscript-en}
+\ManuscriptSource{../../Auxiliary/manuscript-en}
 
-\lettertitle{Response to the Editor and Reviewers}
+\lettertitle{Response to the Editor and Reviewers (First Revision)}
 \title{Manuscript title}
 \author{Author A, Author B, Corresponding Author}
-\journal{Journal Name}
 \doi{XXXX-00-00000}
-\corresponding{Corresponding Author}
-\email{corresponding@example.edu}
+% 共用期刊与通讯作者信息（\journal、\corresponding、\email）在 common/manuscript-info.tex 维护。
+\input{../common/manuscript-info.tex}
 
-% 正文与回复信共用同一份图片，位于上级目录的 Pictures/。
-\graphicspath{{../Pictures/}}
+% 正文与回复信共用同一份图片，位于仓库根目录的 Pictures/。
+\graphicspath{{../../Pictures/}}
 
 % 多次转载的图表只在 Tables/ 里维护一份（题注、数据、表注），各答复处按需排印。
 \input{Tables/tab_example_conditions}
