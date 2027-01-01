@@ -1,0 +1,11 @@
+default_file = "Cover_Letter_Revised" # 主文件名
+compiled_program = "LuaLaTeX" # 编译器
+quiet_mode = true # 静默模式
+
+[pdf]
+pdf_preview_status = false # PDF 预览：编译结束后是否打开 PDF
+pdf_viewer = "default"      # default 为默认 PDF 查看器
+
+[folder]
+auxdir = "./Auxiliary/" # 辅助文件夹
+outdir = "./Build/"     # 输出文件夹

@@ -1,0 +1,80 @@
+%
+% =============================================================================
+%  Cover/Revision_2/Cover_Letter_Revised.tex — 二轮返修投稿信（LuaLaTeX）
+%  与逐条回复信分工：这里只讲本轮“改了什么、为什么这样改”，逐条答复在 Review/Revision_2/ 下。
+% =============================================================================
+% !TEX program = LuaLaTeX
+% 类文件与信纸素材位于上级 common/ 目录
+\makeatletter
+\def\input@path{{../common/}}
+\makeatother
+\documentclass[12pt]{JLU-Letter}
+\usepackage{newpxtext,newpxmath}
+
+%
+% Font Selection
+\setmonofont[]{inconsolata}
+%
+
+\usepackage[hidelinks]{hyperref}
+
+%%------------------------------------------------------------------------------%%
+%
+
+% 共用发件人信息（姓名、单位、地址、城市、邮编、邮箱、电话、URL）在 common/author-info.tex 维护。
+\input{../common/author-info.tex}
+
+%%%%%%%%%%%%%%%% Submission Info %%%%%%%%%%%%%%%%
+% Editor and Journal
+\setchiefeditor{Prof. Dr. Editor Name, Editor-in-Chief}
+\setjournal{Journal Name}
+\setpapertitle{Manuscript title}
+
+%%%%%%%%%%%%%%%%%%%%% Signature %%%%%%%%%%%%%%%%%%%%%
+% 签名由作者本地提供：需要手写签名图时，把 signature.pdf 放进 ../common/Pictures/ 并取消下一行注释。
+% 该文件被 .gitignore 精确忽略，模板不附带签名图，默认排印姓名。
+\signature{
+	% \vspace{-12mm}\includegraphics[width=18em]{../common/Pictures/signature.pdf}\\\vspace{-2mm}
+	\jluname
+}
+%%------------------------------------------------------------------------------%%
+
+%
+%%%%%%%%%%%  DATE  %%%%%%%%%%%%%%%%%%%%%%%%%
+% 冻结归档或固定提交日期时注释下一行，改用带 [[Alternate]] 的那行。
+\date{\vspace{10mm} \today}
+%\date{\vspace{10mm} 20 September 2020}  %[[Alternate]]
+%
+
+%%-----------------------------------------------------------------------------------------%%
+%
+\begin{document}
+	%
+	\begin{letter}{\jluchiefeditor\\\jlujournal}
+		\drawrightaddress
+
+		\opening{Dear Editor,}
+
+		\watermark{../common/Pictures/JLU-background.pdf}{0.06}
+
+		Thank you for handling the first revision of our manuscript entitled \textbf{``\jlupapertitle''} (manuscript number \textbf{XXXX-00-00000-R1}) and for forwarding the reviewers' follow-up comments. We are pleased that the reviewers found the previous revision satisfactory overall and grateful for their remaining suggestions, which helped us polish the presentation and figure annotations. We have addressed all remaining points and resubmit the second revision for consideration in \textit{\jlujournal}.
+
+		The minor revisions made in this second round are summarised below; a point-by-point response with the corresponding excerpts is provided in the accompanying response letter.
+
+		\begin{enumerate}[label=\textbf{\arabic*)}, leftmargin=1.4em, itemsep=0.4em, topsep=0.4em]
+			\item Clarified the notation and boundary wording in Section~2 so that every symbol matches the nomenclature table exactly.
+			\item Refined the legend and caption wording in the comparison figure (Section~4) to distinguish the two model variants at a glance.
+			\item Verified all cross-references, units, and figure/table numbering across the clean and marked versions of the revised manuscript.
+		\end{enumerate}
+
+		All second-round revisions relative to the first-revision submission are marked in blue in the tracked manuscript. The manuscript is original, has not been published previously or submitted elsewhere, and all authors have approved this revised version.
+
+		We hope that the manuscript is now ready for publication in \textit{\jlujournal}, and we remain at your disposal should any further clarification be needed.
+
+		\closing{Sincerely,}
+
+		%\encl{Response to the Editor and Reviewers (Second Revision)}
+
+	\end{letter}
+
+\end{document}
