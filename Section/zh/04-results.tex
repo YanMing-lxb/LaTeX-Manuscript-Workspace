@@ -43,13 +43,11 @@
 
 \begin{figure}[!htbp]
     \centering
-    \subfloat[通道级数值]{%
-        \includegraphics[width=0.46\linewidth]{fig_profile.pdf}%
-        \label{fig_profile_a}}
+    \subcaptionbox{通道级数值\label{fig_profile_a}}{%
+        \includegraphics[width=0.46\linewidth]{fig_profile.pdf}}
     \hfil
-    \subfloat[累积占比]{%
-        \includegraphics[width=0.46\linewidth]{fig_cumulative.pdf}%
-        \label{fig_profile_b}}
+    \subcaptionbox{累积占比\label{fig_profile_b}}{%
+        \includegraphics[width=0.46\linewidth]{fig_cumulative.pdf}}
     \caption{双面板示例。(a) 为通道级数值图，(b) 为通道数累计占比图；两面板共用一套图例与归一化
     方式。}
     \label{fig_profile}

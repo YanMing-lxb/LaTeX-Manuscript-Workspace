@@ -37,26 +37,26 @@
     \newcommand{\chg}[1]{#1}
 \fi
 
-% ==================== 表格格式 ====================
-\usepackage[caption=false,farskip=0pt,labelfont={bf}]{subfig}  % 子图
-\usepackage{booktabs}      % 三线表
-\usepackage{array}         % 表格列宽
-\usepackage{makecell}      % 单元格内换行
-\usepackage{multirow}       % 纵向合并单元格
-\usepackage{threeparttable}% 表注
+% ==================== 表格与子图格式 ====================
+\usepackage[labelfont={bf}]{subcaption} % 子图（自动加载 caption）
+\usepackage{booktabs}                   % 三线表
+\usepackage{array}                      % 表格列宽
+\usepackage{makecell}                   % 单元格内换行
+\usepackage{multirow}                   % 纵向合并单元格
+\usepackage{threeparttable}             % 表注
 
-\usepackage[labelfont={bf}]{caption}
-\AtBeginEnvironment{tabular}{\scriptsize}
-\AtBeginEnvironment{tablenotes}{\scriptsize}
-\captionsetup[figure]{aboveskip=3pt, belowskip=3pt}
-\captionsetup[table]{aboveskip=3pt, belowskip=3pt}
+\usepackage{xpatch}
+\makeatletter
+\xpatchcmd\@floatboxreset{\normalsize}{\centering\scriptsize}{}{}
+\makeatother
+% 所有浮动体默认居中且字号为 scriptsize
 
 % ==================== 术语表（nomencl） ====================
 \usepackage{ifthen}
 \usepackage{framed}
 \usepackage[notocbasic]{nomencl}
 
-\setlength{\nomlabelwidth}{4em}
+\setlength{\nomlabelwidth}{4.5em}
 \setlength{\nomitemsep}{-1.25\parsep}
 
 \renewcommand{\nomgroup}[1]{%
@@ -80,17 +80,32 @@
 
 % ==================== 交叉引用与题注 ====================
 \usepackage[capitalise,nameinlink]{cleveref}
-\captionsetup[subfigure]{subrefformat=simple,labelformat=simple,listofformat=subsimple}
+
+\captionsetup[figure]{
+    font=footnotesize,
+    labelfont=bf,
+    aboveskip=4pt,
+    belowskip=2pt
+}
+
+\captionsetup[table]{
+    font=footnotesize,
+    labelfont=bf,
+    aboveskip=2pt,
+    belowskip=4pt
+}
+
+\captionsetup[subfigure]{
+    labelformat=simple,      % 配合 \thesubfigure 使子图标签与正文引用均显示 (a)
+    labelsep=space,
+    justification=centering,
+    font=footnotesize
+}
 \renewcommand\thesubfigure{(\alph{subfigure})}
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
 
-% ==================== 浮动体默认样式与自定义命令 ====================
-\usepackage{xpatch}
-\makeatletter
-\xpatchcmd\@floatboxreset{\normalsize}{\centering\scriptsize}{}{}
-\makeatother
-
+% ==================== 路径与自定义命令 ====================
 \graphicspath{{Pictures/}}
 
 % 术语表内容在 Section/zh/Nomenclature.tex 维护，编译时由 pytexmk 调用 makeindex 生成。
