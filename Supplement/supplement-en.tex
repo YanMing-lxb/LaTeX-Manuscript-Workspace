@@ -1,0 +1,88 @@
+%
+% =============================================================================
+%  Supplement/supplement-en.tex — 英文补充材料（Supplementary Material，PdfLaTeX）
+%  预设 S1 / Eq. (S1) / Fig. S1 / Table S1 编号体系，共用仓库根目录 Pictures/ 与 References.bib。
+%  返修标记开关 \revmarkfalse / \revmarktrue 与正文保持一致。
+% =============================================================================
+% !TEX program = PdfLaTeX
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[english]{babel}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+% ==================== 返修标记开关 ====================
+\newif\ifrevmark
+\revmarkfalse
+% \revmarktrue  % 返修需要蓝色标记稿时放开本行
+
+\definecolor{colChg}{RGB}{0,80,180}
+\ifrevmark
+    \newcommand{\chg}[1]{\textcolor{colChg}{#1}}
+\else
+    \newcommand{\chg}[1]{#1}
+\fi
+\pdfstringdefDisableCommands{\def\chg#1{#1}}
+
+% ==================== 补充材料编号体系（S1 / Fig. S1 / Table S1 / Eq. (S1)） ====================
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+% 与正文共用根目录图片
+\graphicspath{{../Pictures/}}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Supplementary Material\par}
+    \medskip
+    {\large Manuscript title\par}
+\end{center}
+
+\section{\chg{Extended Derivation of the Governing Balance}}
+
+\chg{Following the baseline formulation \cite{Example2024a}, consider a steady one-dimensional
+control volume of uniform cross-section \(A_c\) along the axial coordinate \(z\). Let \(q_b\)
+denote the lateral transfer rate per unit length and \(v\) the section-averaged velocity.}
+
+\begin{equation}
+    \label{eq_supp_balance}
+    \chg{q_b = -\frac{\mathrm{d}(\rho A_c v)}{\mathrm{d}z}}
+\end{equation}
+
+\chg{Combining \cref{eq_supp_balance} with the auxiliary closure yields the integrated form used in
+the main text. Additional supporting metrics are summarised in \cref{tab_supp_summary} and
+illustrated in \cref{fig_supp_example}.}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Example supplementary parameter table.}
+    \label{tab_supp_summary}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Parameter & Baseline value & Unit \\
+        \midrule
+        Reference scale \(L_0\) & 1.00 & \unit{\meter} \\
+        Stopping tolerance \(\varepsilon\) & \(10^{-6}\) & -- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{fig_parity.pdf}
+    \caption{Example supplementary figure sharing the root \texttt{Pictures/} directory.}
+    \label{fig_supp_example}
+\end{figure}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{../References}
+
+\end{document}

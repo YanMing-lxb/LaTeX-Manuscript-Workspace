@@ -37,21 +37,71 @@
             "group": "build"
         },
         {
-            "label": "PyTeXMK · Cover 返修信",
+            "label": "PyTeXMK · Cover 一轮返修信",
             "type": "shell",
             "command": "uv run pytexmk -l",
             "options": {
-                "cwd": "${workspaceFolder}/Cover/Revision"
+                "cwd": "${workspaceFolder}/Cover/Revision_1"
             },
             "problemMatcher": [],
             "group": "build"
         },
         {
-            "label": "PyTeXMK · Review 回复稿",
+            "label": "PyTeXMK · Cover 二轮返修信",
             "type": "shell",
             "command": "uv run pytexmk -l",
             "options": {
-                "cwd": "${workspaceFolder}/Review"
+                "cwd": "${workspaceFolder}/Cover/Revision_2"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "PyTeXMK · Review 一轮回复稿",
+            "type": "shell",
+            "command": "uv run pytexmk -l",
+            "options": {
+                "cwd": "${workspaceFolder}/Review/Revision_1"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "PyTeXMK · Review 二轮回复稿",
+            "type": "shell",
+            "command": "uv run pytexmk -l",
+            "options": {
+                "cwd": "${workspaceFolder}/Review/Revision_2"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "PyTeXMK · Supplement 补充材料（英文）",
+            "type": "shell",
+            "command": "uv run pytexmk -l",
+            "options": {
+                "cwd": "${workspaceFolder}/Supplement"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "PyTeXMK · Supplement 补充材料（中文）",
+            "type": "shell",
+            "command": "uv run pytexmk -l supplement-cn.tex",
+            "options": {
+                "cwd": "${workspaceFolder}/Supplement"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "PyTeXMK · Highlights 独立亮点",
+            "type": "shell",
+            "command": "uv run pytexmk -l",
+            "options": {
+                "cwd": "${workspaceFolder}/Highlights"
             },
             "problemMatcher": [],
             "group": "build"

@@ -86,5 +86,9 @@ max_extra_compilations = 8 # 额外编译轮次上限
 [subprojects]
 # 子项目清单（由 pytexmk -ls 维护）：标签 = 相对路径
 Initial = { path = "Cover/Initial", main = "Cover_Letter" }
-Revision = { path = "Cover/Revision", main = "Cover_Letter_Revised" }
-Review = { path = "Review", main = "Response_to_reviewers" }
+Cover-Revision_1 = { path = "Cover/Revision_1", main = "Cover_Letter_Revised" }
+Cover-Revision_2 = { path = "Cover/Revision_2", main = "Cover_Letter_Revised" }
+Review-Revision_1 = { path = "Review/Revision_1", main = "Response_to_reviewers" }
+Review-Revision_2 = { path = "Review/Revision_2", main = "Response_to_reviewers" }
+Supplement = { path = "Supplement", main = "supplement-en" }
+Highlights = { path = "Highlights", main = "Highlights" }

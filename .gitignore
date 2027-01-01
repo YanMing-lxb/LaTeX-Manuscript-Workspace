@@ -303,11 +303,14 @@ svg-inkscape/
 /Build/
 /Auxiliary/
 /Submission/
-Review/Build/
-Review/Auxiliary/
+Review/*/Build/
+Review/*/Auxiliary/
 Cover/*/Build/
 Cover/*/Auxiliary/
-Review/Example/Build/
+Supplement/Build/
+Supplement/Auxiliary/
+Highlights/Build/
+Highlights/Auxiliary/
 
 # 投稿信本地签名图（仅忽略签名；JLU-logo.pdf、JLU-background.pdf 仍随模板分发）
 Cover/common/Pictures/signature.pdf
